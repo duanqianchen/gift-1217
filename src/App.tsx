@@ -1,0 +1,72 @@
+import './App.css';
+import { friends } from './config/friends';
+import { BrowserChecks } from './features/diagnostics/BrowserChecks';
+import { WinterCanvas } from './features/game-2d/WinterCanvas';
+
+export default function App() {
+  return (
+    <div className="site">
+      <header className="masthead shell">
+        <div className="masthead__brand">
+          <span className="masthead__mark" aria-hidden="true">
+            <span className="winter-star" />
+          </span>
+          <span>冬日小镇</span>
+        </div>
+        <span className="masthead__phase">Phase 1 · 部署预览</span>
+      </header>
+
+      <main className="shell">
+        <section className="hero" aria-labelledby="page-title">
+          <div className="hero__intro">
+            <h1 className="hero__title" id="page-title">
+              <span className="hero__title-line">
+                <span className="hero__ordinal">第</span>
+                <span className="hero__number">1217</span>
+              </span>
+              <span className="hero__title-line">号礼物</span>
+            </h1>
+            <p className="hero__description">
+              用手机微信打开本页，测试触控、画布、音频和视频。
+            </p>
+            <a className="hero__link" href="#browser-checks">
+              前往设备测试
+              <span className="hero__arrow" aria-hidden="true" />
+            </a>
+          </div>
+
+          <WinterCanvas />
+        </section>
+
+        <section
+          className="checks"
+          id="browser-checks"
+          aria-labelledby="checks-title"
+        >
+          <div className="checks__heading">
+            <h2 id="checks-title">设备测试</h2>
+            <span className="checks__rule" aria-hidden="true" />
+          </div>
+
+          <BrowserChecks />
+        </section>
+      </main>
+
+      <footer className="site-footer shell">
+        <details className="config-details">
+          <summary className="config-details__summary">
+            <span>人物配置</span>
+            <span className="config-details__count">
+              已读取 {friends.length} 位占位角色
+            </span>
+          </summary>
+          <ul className="config-details__list">
+            {friends.map((friend) => (
+              <li key={friend.id}>{friend.name}</li>
+            ))}
+          </ul>
+        </details>
+      </footer>
+    </div>
+  );
+}

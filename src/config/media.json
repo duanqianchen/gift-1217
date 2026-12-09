@@ -1,0 +1,6 @@
+{
+  "playbackProbe": {
+    "access": "public",
+    "path": "playback.mp4"
+  }
+}

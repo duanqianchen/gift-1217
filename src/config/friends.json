@@ -1,0 +1,10 @@
+[
+  { "id": "friend-a", "name": "测试伙伴 A", "portraitAssetId": null },
+  { "id": "friend-b", "name": "测试伙伴 B", "portraitAssetId": null },
+  { "id": "friend-c", "name": "测试伙伴 C", "portraitAssetId": null },
+  { "id": "friend-d", "name": "测试伙伴 D", "portraitAssetId": null },
+  { "id": "friend-e", "name": "测试伙伴 E", "portraitAssetId": null },
+  { "id": "friend-f", "name": "测试伙伴 F", "portraitAssetId": null },
+  { "id": "friend-g", "name": "测试伙伴 G", "portraitAssetId": null },
+  { "id": "friend-h", "name": "测试伙伴 H", "portraitAssetId": null }
+]

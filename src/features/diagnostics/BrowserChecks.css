@@ -1,0 +1,102 @@
+.browser-checks {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr));
+  align-items: start;
+  gap: 0.75rem;
+}
+
+.browser-checks__card {
+  display: grid;
+  gap: 0.75rem;
+  padding: clamp(0.9rem, 2.5vw, 1.2rem);
+  border: 1px solid var(--border, #34514a);
+  border-radius: calc(var(--radius, 24px) * 0.75);
+  background: var(--panel, #142d2a);
+  color: var(--ink, #f4e9d2);
+}
+
+.browser-checks__header h3 {
+  margin: 0;
+  font-size: 1.06rem;
+  font-weight: 650;
+}
+
+.browser-checks__header p {
+  margin: 0.22rem 0 0;
+  color: var(--muted, #b9cbc3);
+  font-size: 0.875rem;
+}
+
+.browser-checks__button {
+  min-height: 44px;
+  width: 100%;
+  padding: 0.5rem 0.75rem;
+  border: 1px solid var(--border, #34514a);
+  border-radius: 0.6rem;
+  background: #0f2521;
+  color: var(--gold, #f1cd82);
+  font: inherit;
+  font-size: 0.875rem;
+  font-weight: 650;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+
+.browser-checks__button:focus-visible {
+  outline: 2px solid var(--gold, #f1cd82);
+  outline-offset: 3px;
+}
+
+.browser-checks__button:disabled {
+  cursor: wait;
+  color: var(--muted, #b9cbc3);
+}
+
+@media (hover: hover) {
+  .browser-checks__button:hover:not(:disabled) {
+    border-color: var(--gold, #f1cd82);
+  }
+}
+
+.browser-checks__status {
+  display: flex;
+  align-items: baseline;
+  gap: 0.4rem;
+  min-height: 1.4em;
+  margin: 0;
+  color: var(--muted, #b9cbc3);
+  font-size: 0.78rem;
+}
+
+.browser-checks__status::before {
+  display: inline-block;
+  flex: 0 0 0.4rem;
+  height: 0.4rem;
+  border-radius: 50%;
+  background: currentColor;
+  content: '';
+}
+
+.browser-checks__status[data-state='passed'] {
+  color: #b9dfc8;
+}
+
+.browser-checks__status[data-state='failed'] {
+  color: #ffc1b4;
+}
+
+.browser-checks__status[data-state='pending'] {
+  color: var(--gold, #f1cd82);
+}
+
+.browser-checks__video {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  border-radius: 0.6rem;
+  background: #081b19;
+}
+
+.browser-checks__video[hidden] {
+  display: none;
+}

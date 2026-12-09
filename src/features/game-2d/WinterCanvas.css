@@ -1,0 +1,116 @@
+.winter-canvas {
+  min-width: 0;
+  overflow: hidden;
+  isolation: isolate;
+  border: 1px solid var(--border, #344d42);
+  border-radius: var(--radius, 24px);
+  background: var(--panel, #102c27);
+  box-shadow: 0 18px 55px #030f0c66;
+}
+
+.winter-canvas__preview {
+  position: relative;
+  aspect-ratio: 2 / 1;
+  overflow: hidden;
+  background: #142830;
+}
+
+.winter-canvas__stage {
+  position: absolute;
+  inset: 0;
+}
+
+.winter-canvas__stage > div {
+  width: 100%;
+  height: 100%;
+}
+
+.winter-canvas__stage canvas {
+  display: block;
+  width: 100% !important;
+  height: 100% !important;
+  image-rendering: pixelated;
+}
+
+.winter-canvas__badge {
+  position: absolute;
+  inset: 12px auto auto 12px;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 6px 9px;
+  border: 1px solid #9fc3ad39;
+  border-radius: 99px;
+  color: #e2ece3;
+  background: #0d2528e8;
+  font-size: 0.7rem;
+  letter-spacing: 0.025em;
+  line-height: 1.2;
+  pointer-events: none;
+}
+
+.winter-canvas__indicator {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #bcc1a2;
+}
+
+.winter-canvas[data-canvas-state='ready'] .winter-canvas__indicator {
+  background: #b9daa8;
+  box-shadow: 0 0 8px #b9daa880;
+}
+
+.winter-canvas[data-canvas-state$='-error'] .winter-canvas__indicator {
+  background: #efa89c;
+}
+
+.winter-canvas__toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 5px 14px;
+  padding: 10px 12px 10px 15px;
+}
+
+.winter-canvas__status {
+  color: var(--muted, #b9cbc3);
+  font-size: 0.79rem;
+  line-height: 1.45;
+}
+
+.winter-canvas__button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  min-height: 44px;
+  padding: 7px 13px;
+  border: 1px solid #f1cd825e;
+  border-radius: 11px;
+  background: #f1cd8211;
+  color: var(--gold, #f1cd82);
+  font: inherit;
+  font-size: 0.85rem;
+  font-weight: 650;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+
+.winter-canvas__button:focus-visible {
+  outline: 2px solid var(--gold, #f1cd82);
+  outline-offset: 2px;
+}
+
+.winter-canvas__button[aria-pressed='true'],
+.winter-canvas__button:active {
+  border-color: var(--gold, #f1cd82);
+  background: var(--gold, #f1cd82);
+  color: #292516;
+}
+
+.winter-canvas__button:disabled {
+  opacity: 0.5;
+  cursor: wait;
+}

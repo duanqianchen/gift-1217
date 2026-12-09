@@ -1,0 +1,58 @@
+:root {
+  color-scheme: dark;
+  font-family:
+    -apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei',
+    sans-serif;
+  line-height: 1.5;
+  font-weight: 400;
+
+  --background: #0a1c1a;
+  --panel: #142d2a;
+  --border: #34514a;
+  --ink: #f4e9d2;
+  --muted: #b9cbc3;
+  --gold: #f1cd82;
+  --radius: 24px;
+  --serif: 'Songti SC', 'Noto Serif CJK SC', 'SimSun', Georgia, serif;
+
+  color: var(--ink);
+  background: var(--background);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-width: 0;
+}
+
+button,
+a,
+summary {
+  -webkit-tap-highlight-color: rgb(241 205 130 / 18%);
+}
+
+button {
+  font: inherit;
+}
+
+a {
+  color: inherit;
+}
+
+button:focus-visible,
+a:focus-visible,
+summary:focus-visible,
+video:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 4px;
+}
+
+::selection {
+  color: var(--background);
+  background: var(--gold);
+}
