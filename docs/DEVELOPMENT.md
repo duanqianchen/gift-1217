@@ -1,0 +1,49 @@
+# 开发与部署
+
+## 日常开发
+
+使用 `.nvmrc` 中的 Node.js 和 npm 11。依赖版本锁定在 `package.json` 与 `package-lock.json`，CI 使用 `npm ci` 安装。
+
+| 命令                   | 用途                           |
+| ---------------------- | ------------------------------ |
+| `npm run dev`          | 启动 Vite 开发服务器           |
+| `npm run typecheck`    | TypeScript 独立类型检查        |
+| `npm run lint`         | ESLint 检查，将警告视为失败    |
+| `npm run format`       | 使用 Prettier 格式化           |
+| `npm run format:check` | 检查格式                       |
+| `npm test`             | 运行 Vitest 基础测试           |
+| `npm run check`        | 依次运行类型、Lint、格式和测试 |
+| `npm run build`        | 生成静态 `dist/`               |
+| `npm run preview`      | 预览构建产物                   |
+
+模拟 GitHub Pages 子路径：
+
+```sh
+VITE_BASE_PATH=/gift-1217/ npm run build
+VITE_BASE_PATH=/gift-1217/ npm run preview
+```
+
+打开 [本地子路径预览](http://127.0.0.1:4173/gift-1217/)。站点若部署到根路径，省略 `VITE_BASE_PATH`。正式微信测试使用线上 HTTPS 地址。
+
+## GitHub Pages
+
+[Pages 工作流](https://github.com/duanqianchen/gift-1217/blob/main/.github/workflows/pages.yml) 对 `main` 的推送及目标为 `main` 的 PR 运行工程检查。默认分支部署时从 Pages 配置读取实际 `base_path`，把构建结果上传为 `github-pages` artifact，再发布到 `github-pages` 环境。部署 Job 使用 Pages 写权限和 OIDC，项目无需配置部署 Token。仓库已选用 GitHub Actions 发布来源和 HTTPS。
+
+- [GitHub Actions 运行列表](https://github.com/duanqianchen/gift-1217/actions/workflows/pages.yml)
+- [GitHub Pages 自定义工作流文档](https://docs.github.com/en/pages/getting-started-with-github-pages/using-custom-workflows-with-github-pages)
+
+## 微信真机测试
+
+**待人工执行。** 分别在 iOS 微信和 Android 微信的聊天里发送并打开 [在线测试页](https://duanqianchen.github.io/gift-1217/)。填写手机型号、系统版本、微信版本、网络（Wi-Fi 或蜂窝）、日期和失败截图。Android 可同时记录 WebView 内核版本（若可获取）。
+
+| 操作                                             | 预期结果                                                                       |
+| ------------------------------------------------ | ------------------------------------------------------------------------------ |
+| 从微信聊天打开链接，等待首屏完成                 | HTTPS 页面可直接访问，文字和场景出现，无混合内容警告或横向滚动                 |
+| 点击「切换小镇灯光」两次                         | 窗灯亮起再熄灭，画布和状态文字同步，按钮容易点中                               |
+| 开启媒体音量后点击「播放测试音」                 | 第一次点击开始初始化，能听到短音，页面显示运行结果                             |
+| 点击「播放测试视频」，观察到播放结束             | 看到几何图形移动和进度前进，默认在页面内播放。记录是否自动全屏及有无控制条异常 |
+| 点击「写入并读取」，关闭或刷新后重开链接         | 页面识别探针已有记录，仍可重复测试                                             |
+| 展开人物配置，检查末尾记录，并旋转屏幕或改用窄屏 | 可读到 A–H 八条记录，按钮与视频不被裁切，页面可滚动到底                        |
+| 微信切后台后返回，再试音频和视频                 | 页面可继续操作。记录恢复动作和遇到的提示                                       |
+
+浏览器自动化覆盖普通浏览器和模拟视口。上述微信容器与真实设备的网络、系统音频、播放策略和持久化表现以人工结果为准。
