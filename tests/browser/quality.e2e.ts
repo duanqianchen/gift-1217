@@ -125,8 +125,17 @@ test('supports camera controls, building lights and delivery', async ({
     innBefore === 'true' ? 'false' : 'true',
   );
   expect(await workshop.getAttribute('aria-pressed')).toBe(workshopBefore);
+
+  // A slow renderer must still advance delivery by elapsed time.
+  await page.evaluate(() => {
+    window.requestAnimationFrame = (callback) =>
+      window.setTimeout(() => callback(performance.now()), 350);
+    window.cancelAnimationFrame = (frame) => window.clearTimeout(frame);
+  });
   await probe.getByRole('button', { name: '交付道具' }).tap();
-  await expect(probe.locator('[data-crystal-delivery="done"]')).toBeVisible();
+  await expect(probe.locator('[data-crystal-delivery="done"]')).toBeVisible({
+    timeout: 5_000,
+  });
 });
 
 test('handles a one-finger drag and two-finger pinch in mobile Chromium', async ({

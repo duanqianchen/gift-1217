@@ -203,7 +203,7 @@ export function createCrystalScene(
       controls.update(delta);
       if (!options.reducedMotion) world.advanceSnow(delta);
       if (delivery) {
-        delivery.elapsed += delta;
+        delivery.elapsed += elapsed / 1000;
         const progress = Math.min(delivery.elapsed / deliveryDuration, 1);
         giftPath.getPoint(progress, gift.position);
         gift.rotation.set(progress * Math.PI, progress * Math.PI * 3, 0);
