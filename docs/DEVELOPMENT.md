@@ -19,15 +19,15 @@
 模拟 GitHub Pages 子路径：
 
 ```sh
-VITE_BASE_PATH=/gift-1217/ npm run build
-VITE_BASE_PATH=/gift-1217/ npm run preview
+VITE_BASE_PATH=/gift-1217 npm run build
+VITE_BASE_PATH=/gift-1217 npm run preview
 ```
 
 打开 [本地子路径预览](http://127.0.0.1:4173/gift-1217/)。站点若部署到根路径，省略 `VITE_BASE_PATH`。正式微信测试使用线上 HTTPS 地址。
 
 ## GitHub Pages
 
-[Pages 工作流](https://github.com/duanqianchen/gift-1217/blob/main/.github/workflows/pages.yml) 对 `main` 的推送及目标为 `main` 的 PR 运行工程检查。默认分支部署时从 Pages 配置读取实际 `base_path`，把构建结果上传为 `github-pages` artifact，再发布到 `github-pages` 环境。部署 Job 使用 Pages 写权限和 OIDC，项目无需配置部署 Token。仓库已选用 GitHub Actions 发布来源和 HTTPS。
+[Pages 工作流](https://github.com/duanqianchen/gift-1217/blob/main/.github/workflows/pages.yml) 对 `main` 的推送及目标为 `main` 的 PR 运行工程检查。默认分支部署时从 Pages 配置读取实际 `base_path`，Vite 配置会补齐末尾斜杠。工作流把构建结果上传为 `github-pages` artifact，再发布到 `github-pages` 环境。部署 Job 使用 Pages 写权限和 OIDC，项目无需配置部署 Token。仓库已选用 GitHub Actions 发布来源和 HTTPS。
 
 - [GitHub Actions 运行列表](https://github.com/duanqianchen/gift-1217/actions/workflows/pages.yml)
 - [GitHub Pages 自定义工作流文档](https://docs.github.com/en/pages/getting-started-with-github-pages/using-custom-workflows-with-github-pages)
