@@ -176,7 +176,9 @@ function VideoCheck() {
         className="browser-checks__video"
         id="test-video"
         ref={videoRef}
-        src={publicAssetUrl(mediaConfig.playbackProbe.path)}
+        src={
+          visible ? publicAssetUrl(mediaConfig.playbackProbe.path) : undefined
+        }
         controls
         playsInline
         muted

@@ -14,6 +14,7 @@
 | `npm test`             | 运行 Vitest 基础测试           |
 | `npm run check`        | 依次运行类型、Lint、格式和测试 |
 | `npm run build`        | 生成静态 `dist/`               |
+| `npm run test:browser` | 运行 Playwright 专项测试       |
 | `npm run preview`      | 预览构建产物                   |
 
 模拟 GitHub Pages 子路径：
@@ -32,6 +33,18 @@ VITE_BASE_PATH=/gift-1217 npm run preview
 - [GitHub Actions 运行列表](https://github.com/duanqianchen/gift-1217/actions/workflows/pages.yml)
 - [GitHub Pages 自定义工作流文档](https://docs.github.com/en/pages/getting-started-with-github-pages/using-custom-workflows-with-github-pages)
 
+## 浏览器专项自动化
+
+安装浏览器后，可测试本地生产构建或现有 HTTPS 部署。环境变量 `GIFT_USE_SYSTEM_CHROME=1` 可选用已安装的 Chrome。
+
+```sh
+PLAYWRIGHT_SKIP_BROWSER_GC=1 npx playwright install chromium webkit
+npm run test:browser
+GIFT_TEST_URL=https://duanqianchen.github.io/gift-1217/ npm run test:browser
+```
+
+覆盖 WebGL2 绘制、镜头与建筑交互、上下文释放与复建、延迟下载、HTTP Range、高码率播放、续播与失败重试。单指旋转和双指捏合使用 Chromium 的触摸事件注入。资源计数用于观察生命周期变化。持续帧率、GPU 内存与硬件解码留待对应设备实测。
+
 ## 微信真机测试
 
 **待人工执行。** 分别在 iOS 微信和 Android 微信的聊天里发送并打开 [在线测试页](https://duanqianchen.github.io/gift-1217/)。填写手机型号、系统版本、微信版本、网络（Wi-Fi 或蜂窝）、日期和失败截图。Android 可同时记录 WebView 内核版本（若可获取）。
@@ -47,3 +60,16 @@ VITE_BASE_PATH=/gift-1217 npm run preview
 | 微信切后台后返回，再试音频和视频                 | 页面可继续操作。记录恢复动作和遇到的提示                                       |
 
 浏览器自动化覆盖普通浏览器和模拟视口。上述微信容器与真实设备的网络、系统音频、播放策略和持久化表现以人工结果为准。
+
+### 3D 与高码率媒体专项
+
+按手机、微信版本、网络分别记录。性能数据未采集时填「未测试」。
+
+| 专项              | 操作与记录                                                                                                                              |
+| ----------------- | --------------------------------------------------------------------------------------------------------------------------------------- |
+| WebGL2 与资源首载 | 首屏确认仍可独立使用。点击「加载 3D 水晶球」，记录模块请求、首次可操作时间和失败状态。                                                  |
+| 手机触控          | 单指环绕一周，双指放大再缩小，尝试自动运镜。切换单个建筑灯光，并向不同地点交付道具。记录手势冲突、卡顿与恢复情况。                      |
+| 渲染与内存        | 记录绘制调用、几何体和纹理数量。连续释放和重建三次，再切后台、旋转屏幕并返回。若能读取进程或 GPU 数据，分别记录内存曲线和稳定后的数值。 |
+| 高码率视频        | Wi-Fi 和蜂窝网络各加载选中的合成样本。记录起播时间、是否在页内、听感、缓冲次数、掉帧与时间。拖动进度，验证重开续播和失败重试。          |
+| 编码与封装        | 分别记录能力自报与实际播放。标注视频编码、音频编码、容器、配置级别及网络。正式原件到位后逐个以原始文件复测。                            |
+| 异常定位          | 记录复现步骤、设备状态和证据。先定位加载、GPU、解码或网络层，再评估保持既定质量的方案。                                                 |

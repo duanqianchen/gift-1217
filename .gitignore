@@ -17,3 +17,5 @@ raw-media/
 *.pem
 *.key
 *.p12
+playwright-report/
+test-results/

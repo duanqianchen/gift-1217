@@ -32,6 +32,10 @@ jobs:
           cache: npm
       - run: npm ci
       - run: npm run check
+      - name: Test 3D and media in mobile Chrome emulation
+        run: npm run test:browser -- --project chromium-mobile --workers 1
+        env:
+          GIFT_USE_SYSTEM_CHROME: '1'
       - name: Read Pages configuration
         if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
         id: pages

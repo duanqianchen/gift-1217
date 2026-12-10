@@ -1,7 +1,9 @@
 import './App.css';
 import { friends } from './config/friends';
+import { CrystalBallProbe } from './features/crystal-ball/CrystalBallProbe';
 import { BrowserChecks } from './features/diagnostics/BrowserChecks';
 import { WinterCanvas } from './features/game-2d/WinterCanvas';
+import { MediaQualityProbe } from './features/media-quality/MediaQualityProbe';
 
 export default function App() {
   return (
@@ -27,7 +29,7 @@ export default function App() {
               <span className="hero__title-line">号礼物</span>
             </h1>
             <p className="hero__description">
-              用手机微信打开本页，测试触控、画布、音频和视频。
+              用手机微信打开本页，测试触控、实时 3D 和音视频。
             </p>
             <a className="hero__link" href="#browser-checks">
               前往设备测试
@@ -37,6 +39,8 @@ export default function App() {
 
           <WinterCanvas />
         </section>
+
+        <CrystalBallProbe />
 
         <section
           className="checks"
@@ -50,6 +54,8 @@ export default function App() {
 
           <BrowserChecks />
         </section>
+
+        <MediaQualityProbe />
       </main>
 
       <footer className="site-footer shell">

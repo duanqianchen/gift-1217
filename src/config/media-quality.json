@@ -1,0 +1,47 @@
+[
+  {
+    "id": "avc",
+    "name": "高码率 H.264 / AAC · MP4",
+    "path": "quality-avc.mp4",
+    "container": "video/mp4",
+    "videoCodec": "avc1.64002a",
+    "audioCodec": "mp4a.40.2",
+    "audioContainer": "audio/mp4",
+    "width": 1920,
+    "height": 1080,
+    "frameRate": 60,
+    "bitrate": 20273765,
+    "duration": 8,
+    "bytes": 20418665
+  },
+  {
+    "id": "hevc",
+    "name": "HEVC / AAC · MP4",
+    "path": "quality-hevc.mp4",
+    "container": "video/mp4",
+    "videoCodec": "hvc1.1.6.L93.90",
+    "audioCodec": "mp4a.40.2",
+    "audioContainer": "audio/mp4",
+    "width": 1280,
+    "height": 720,
+    "frameRate": 30,
+    "bitrate": 3443016,
+    "duration": 5,
+    "bytes": 2229134
+  },
+  {
+    "id": "vp9",
+    "name": "VP9 / Opus · WebM",
+    "path": "quality-vp9.webm",
+    "container": "video/webm",
+    "videoCodec": "vp09.00.31.08",
+    "audioCodec": "opus",
+    "audioContainer": "audio/webm",
+    "width": 1280,
+    "height": 720,
+    "frameRate": 30,
+    "bitrate": 3180067,
+    "duration": 5.008,
+    "bytes": 2089943
+  }
+]
