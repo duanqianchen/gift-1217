@@ -13,3 +13,18 @@ test('offers recovery when the game code cannot load', async ({ page }) => {
   await page.getByRole('button', { name: '刷新页面' }).click();
   await expect(page.getByRole('button', { name: '开始新游戏' })).toBeVisible();
 });
+
+test('retains legacy diagnostic anchors when the address fragment changes', async ({
+  page,
+}) => {
+  await page.goto('./');
+  await expect(page.getByTestId('town-menu')).toBeVisible();
+  await page.evaluate(() => {
+    window.location.hash = 'media-quality';
+  });
+  await expect(page.locator('#media-quality')).toBeVisible({ timeout: 4_000 });
+  await page.evaluate(() => {
+    window.location.hash = '';
+  });
+  await expect(page.getByTestId('town-menu')).toBeVisible();
+});

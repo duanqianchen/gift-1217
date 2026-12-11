@@ -1,4 +1,10 @@
-import { Component, lazy, Suspense, type ReactNode } from 'react';
+import {
+  Component,
+  lazy,
+  Suspense,
+  useSyncExternalStore,
+  type ReactNode,
+} from 'react';
 
 const DiagnosticsPage = lazy(() => import('./DiagnosticsPage'));
 const TownGame = lazy(() => import('./features/town/ui/TownGame'));
@@ -8,6 +14,17 @@ const diagnosticsAnchors = new Set([
   '#media-quality',
   '#browser-checks',
 ]);
+
+function subscribeToLocation(listener: () => void) {
+  window.addEventListener('hashchange', listener);
+  window.addEventListener('popstate', listener);
+  return () => {
+    window.removeEventListener('hashchange', listener);
+    window.removeEventListener('popstate', listener);
+  };
+}
+
+const currentUrl = () => window.location.href;
 
 class RouteRecovery extends Component<
   { children: ReactNode; diagnostics: boolean },
@@ -40,12 +57,15 @@ class RouteRecovery extends Component<
 }
 
 export default function App() {
-  const url = new URL(window.location.href);
+  const url = new URL(useSyncExternalStore(subscribeToLocation, currentUrl));
   const diagnostics =
     url.searchParams.get('view') === 'diagnostics' ||
     diagnosticsAnchors.has(url.hash);
   return (
-    <RouteRecovery diagnostics={diagnostics}>
+    <RouteRecovery
+      key={diagnostics ? 'diagnostics' : 'town'}
+      diagnostics={diagnostics}
+    >
       <Suspense
         fallback={
           <p className="app-loading" role="status">
