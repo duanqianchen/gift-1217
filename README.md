@@ -1,10 +1,10 @@
 # 第1217号礼物
 
-《第1217号礼物》是一款以冬日圣诞小镇为背景的私人生日网页游戏，计划于 2026 年 12 月 17 日交付。当前仓库承载 Phase 1 工程与浏览器测试站。页面提供八位虚构伙伴配置、Phaser 2D 画布、按需加载的 Three.js 实时水晶球，以及触控、音频、高码率视频和本地存储检查。
+《第1217号礼物》是一款以冬日圣诞小镇为背景的私人生日网页游戏，计划于 2026 年 12 月 17 日交付。Phase 2 已接入可游玩的 2D 小镇、八位虚构朋友的支线、背包、自动存档和章节转场。
 
-- [在线测试页](https://duanqianchen.github.io/gift-1217/)
-- [微信真机测试清单](docs/DEVELOPMENT.md#微信真机测试)
-- [Phase 1 验收报告](docs/PHASE-1-REPORT.md)
+[进入小镇](https://duanqianchen.github.io/gift-1217/) · [查看 Phase 1 设备诊断](https://duanqianchen.github.io/gift-1217/?view=diagnostics)
+
+在手机上使用摇杆和「互动」按钮。电脑支持方向键或 WASD 移动，按 E 互动。沿着路灯任选一间亮着灯的小店，和屋里的朋友聊聊。收集八件礼物后，前往中央广场北侧的神秘礼物屋。
 
 ## 本地启动
 
@@ -15,17 +15,22 @@ npm ci
 npm run dev
 ```
 
-打开 [本地开发页](http://127.0.0.1:5173/)。
+打开 [本地小镇](http://127.0.0.1:5173/) 开始游戏。访问 [本地设备诊断](http://127.0.0.1:5173/?view=diagnostics) 可继续使用第一阶段检查。
 
 ```sh
-npm run check   # TypeScript、ESLint、Prettier 和 Vitest
-npm run build   # 生成 dist/
-npm run preview
+npm run check
+npm run build
+npm run test:browser
 ```
+
+浏览器测试环境、生产预览和 Pages 发布流程见 [开发与部署](docs/DEVELOPMENT.md)。
 
 ## 工程文档
 
-- [架构、配置和私人素材接口](docs/ARCHITECTURE.md)
-- [开发、部署和真机测试](docs/DEVELOPMENT.md)
+- [Phase 2 验收报告](docs/PHASE-2-REPORT.md)
+- [游戏机制与八条支线](docs/GAME-DESIGN.md)
+- [人物、剧情及素材替换指南](docs/FRIEND-CONFIG-GUIDE.md)
+- [架构及第三阶段接口](docs/ARCHITECTURE.md)
+- [Phase 1 验收报告](docs/PHASE-1-REPORT.md)
 
-公开源代码和 Pages 产物仅使用虚构配置与合成素材。私人实拍、祝福视频、访问凭证和签名链接须保存在独立受控系统中。
+公开源代码和 Pages 产物使用虚构配置与项目原创的占位素材。私人照片、祝福原视频、访问凭证和签名链接应保存在受控系统。
