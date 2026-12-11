@@ -1,0 +1,334 @@
+[
+  {
+    "id": "quest-cafe",
+    "friendId": "friend-01",
+    "title": "窗子里的第一杯",
+    "itemId": "item-memory-mug",
+    "steps": [
+      {
+        "id": "welcome",
+        "kind": "dialogue",
+        "objective": "听暖棠说完第一杯的故事",
+        "dialogueId": "friend-01-first"
+      },
+      {
+        "id": "find-sleeve",
+        "kind": "find",
+        "objective": "在咖啡馆左侧找到窗边的杯套",
+        "targetId": "cafe-sleeve"
+      },
+      {
+        "id": "recognize",
+        "kind": "choice",
+        "objective": "回到暖棠身边，确认杯套的花纹",
+        "prompt": "留在杯沿上的纸做记号是什么？",
+        "options": [
+          {
+            "id": "moon",
+            "label": "月牙"
+          },
+          {
+            "id": "star",
+            "label": "星星"
+          },
+          {
+            "id": "leaf",
+            "label": "叶子"
+          }
+        ],
+        "answerId": "star",
+        "hint": "暖棠提过，第一个客人留下的是金色纸星。"
+      },
+      {
+        "id": "warm-mug",
+        "kind": "visit",
+        "objective": "在右侧的温杯托盘安置杯套",
+        "targetId": "cafe-tray"
+      }
+    ]
+  },
+  {
+    "id": "quest-library",
+    "friendId": "friend-02",
+    "title": "留在第十二页的字",
+    "itemId": "item-unsent-letter",
+    "steps": [
+      {
+        "id": "quiet-pages",
+        "kind": "dialogue",
+        "objective": "听完书灯的夹页故事",
+        "dialogueId": "friend-02-first"
+      },
+      {
+        "id": "paper-riddle",
+        "kind": "riddle",
+        "objective": "在书灯面前回答纸上的谜语",
+        "prompt": "我折在信封里，替一个人说话；没盖邮戳，也能被记得。我是什么？",
+        "answers": ["信", "一封信", "信件", "未寄出的信"],
+        "hint": "谜底是装进信封里的东西，用一个字就可以回答。"
+      },
+      {
+        "id": "read-catalogue",
+        "kind": "find",
+        "objective": "去左侧翻阅旧目录册",
+        "targetId": "library-catalogue"
+      },
+      {
+        "id": "return-page",
+        "kind": "visit",
+        "objective": "到右侧的借阅桌登记信件",
+        "targetId": "library-return"
+      }
+    ]
+  },
+  {
+    "id": "quest-gift-shop",
+    "friendId": "friend-03",
+    "title": "一圈丝带的距离",
+    "itemId": "item-golden-bell",
+    "steps": [
+      {
+        "id": "ribbon-story",
+        "kind": "dialogue",
+        "objective": "听铃禾说完礼物盒的安排",
+        "dialogueId": "friend-03-first"
+      },
+      {
+        "id": "get-ribbon",
+        "kind": "visit",
+        "objective": "先在左侧丝带架挑一段丝带",
+        "targetId": "gift-ribbon"
+      },
+      {
+        "id": "wrap-box",
+        "kind": "visit",
+        "objective": "再到右侧的包礼台打结",
+        "targetId": "gift-counter"
+      },
+      {
+        "id": "pick-colour",
+        "kind": "choice",
+        "objective": "回到铃禾身边，确认选用的丝带",
+        "prompt": "包礼时用的丝带是什么颜色？",
+        "options": [
+          {
+            "id": "red",
+            "label": "莓红"
+          },
+          {
+            "id": "green",
+            "label": "松绿"
+          },
+          {
+            "id": "blue",
+            "label": "深蓝"
+          }
+        ],
+        "answerId": "blue",
+        "hint": "铃禾最初选了像夜色一样深的蓝色。"
+      }
+    ]
+  },
+  {
+    "id": "quest-bakery",
+    "friendId": "friend-04",
+    "title": "烤炉的八分暖",
+    "itemId": "item-ginger-friend",
+    "steps": [
+      {
+        "id": "bakery-story",
+        "kind": "dialogue",
+        "objective": "听小姜介绍最后一炉姜饼",
+        "dialogueId": "friend-04-first"
+      },
+      {
+        "id": "remember-scent",
+        "kind": "choice",
+        "objective": "在小姜面前选出姜饼的香气",
+        "prompt": "这盘姜饼的糖霜下面是什么香味？",
+        "options": [
+          {
+            "id": "mint",
+            "label": "薄荷"
+          },
+          {
+            "id": "orange",
+            "label": "橙皮"
+          },
+          {
+            "id": "banana",
+            "label": "香蕉"
+          }
+        ],
+        "answerId": "orange",
+        "hint": "剥开橙色果皮时闻到的，正是炉门那股香气。"
+      },
+      {
+        "id": "pick-spice",
+        "kind": "find",
+        "objective": "去左侧香料盘找到橙皮屑",
+        "targetId": "bakery-spice"
+      },
+      {
+        "id": "cool-dough",
+        "kind": "visit",
+        "objective": "到右侧冷却架放好刚出炉的姜饼",
+        "targetId": "bakery-rack"
+      }
+    ]
+  },
+  {
+    "id": "quest-florist",
+    "friendId": "friend-05",
+    "title": "把冬天系在一起",
+    "itemId": "item-winter-bouquet",
+    "steps": [
+      {
+        "id": "flowers-welcome",
+        "kind": "dialogue",
+        "objective": "听雪枝说完白花旁边的位置",
+        "dialogueId": "friend-05-first"
+      },
+      {
+        "id": "find-evergreen",
+        "kind": "find",
+        "objective": "到左侧冬松枝篮找到常绿枝叶",
+        "targetId": "florist-sprig"
+      },
+      {
+        "id": "identify-evergreen",
+        "kind": "riddle",
+        "objective": "回到雪枝身边，猜猜枝叶的名字",
+        "prompt": "下雪也保持绿意，枝上长着细针。花束里放进的是哪一种树枝？",
+        "answers": ["雪松", "雪松枝", "松枝", "松树", "松树枝", "松"],
+        "hint": "答案含一个「松」字，可以回答「雪松」或「松枝」。"
+      },
+      {
+        "id": "wrap-bouquet",
+        "kind": "visit",
+        "objective": "在右侧花束台把绿枝与白花扎在一起",
+        "targetId": "florist-wrap"
+      }
+    ]
+  },
+  {
+    "id": "quest-post-office",
+    "friendId": "friend-06",
+    "title": "寄给下一场雪",
+    "itemId": "item-mystery-postcard",
+    "steps": [
+      {
+        "id": "post-story",
+        "kind": "dialogue",
+        "objective": "听邮风说完下一场雪的收件日",
+        "dialogueId": "friend-06-first"
+      },
+      {
+        "id": "get-stamp",
+        "kind": "find",
+        "objective": "到左侧邮戳盒取一枚雪花邮戳",
+        "targetId": "post-stamp"
+      },
+      {
+        "id": "sort-postcard",
+        "kind": "visit",
+        "objective": "将明信片放到右侧分拣柜",
+        "targetId": "post-sorter"
+      },
+      {
+        "id": "sign-off",
+        "kind": "dialogue",
+        "objective": "回到邮风身边，确认寄送方式",
+        "dialogueId": "friend-06-sign-off"
+      }
+    ]
+  },
+  {
+    "id": "quest-music-room",
+    "friendId": "friend-07",
+    "title": "漏掉的最后一拍",
+    "itemId": "item-music-box",
+    "steps": [
+      {
+        "id": "hear-melody",
+        "kind": "dialogue",
+        "objective": "听弦夕说完少了一拍的旋律",
+        "dialogueId": "friend-07-first"
+      },
+      {
+        "id": "melody-order",
+        "kind": "choice",
+        "objective": "在弦夕面前复述音乐盒的节奏",
+        "prompt": "哪一组声音与音乐盒一样？",
+        "options": [
+          {
+            "id": "bell-first",
+            "label": "叮、咚、叮"
+          },
+          {
+            "id": "low-first",
+            "label": "咚、叮、叮"
+          },
+          {
+            "id": "all-high",
+            "label": "叮、叮、叮"
+          }
+        ],
+        "answerId": "bell-first",
+        "hint": "开头和结尾相同，低声只在中间出现一次。"
+      },
+      {
+        "id": "recover-score",
+        "kind": "find",
+        "objective": "去左边的旧曲谱架找回手写曲谱",
+        "targetId": "music-score"
+      },
+      {
+        "id": "ready-to-play",
+        "kind": "visit",
+        "objective": "到右侧练习谱架放好曲谱",
+        "targetId": "music-instrument"
+      },
+      {
+        "id": "rehearsal",
+        "kind": "dialogue",
+        "objective": "回来和弦夕一起记住最后一拍",
+        "dialogueId": "friend-07-rehearsal"
+      }
+    ]
+  },
+  {
+    "id": "quest-ice-cabin",
+    "friendId": "friend-08",
+    "title": "冰面替天空记得",
+    "itemId": "item-winter-night-star",
+    "steps": [
+      {
+        "id": "lake-story",
+        "kind": "dialogue",
+        "objective": "听北星说完冰湖倒影的来历",
+        "dialogueId": "friend-08-first"
+      },
+      {
+        "id": "look-at-lake",
+        "kind": "visit",
+        "objective": "去左侧观湖窗观察冰面倒影",
+        "targetId": "lake-window"
+      },
+      {
+        "id": "name-the-light",
+        "kind": "riddle",
+        "objective": "回北星身边说出倒影的名字",
+        "prompt": "我很小，夜里会闪。抬头能看见我，低头能在冰湖里找到我的影子。我是什么？",
+        "answers": ["星", "星星", "星辰", "一颗星星", "冬夜星辰"],
+        "hint": "答案是一颗夜空中的星星，输入「星」就可以。"
+      },
+      {
+        "id": "gather-shine",
+        "kind": "find",
+        "objective": "到右侧的守夜灯台寻找那枚小星",
+        "targetId": "lake-lantern"
+      }
+    ]
+  }
+]

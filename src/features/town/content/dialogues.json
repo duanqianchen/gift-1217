@@ -1,0 +1,508 @@
+[
+  {
+    "id": "friend-01-first",
+    "start": "greeting",
+    "nodes": {
+      "greeting": {
+        "text": "进来暖暖手吧。每逢初雪，我都会把靠窗的位置留给第一个推门的人。",
+        "next": "conversation"
+      },
+      "conversation": {
+        "text": "今夜想先做什么？",
+        "choices": [
+          {
+            "label": "先暖暖手",
+            "next": "first"
+          },
+          {
+            "label": "听听杯子的故事",
+            "next": "second"
+          }
+        ]
+      },
+      "first": {
+        "text": "给你一杯温水。雪夜最舒服的时刻，是手指重新有了知觉。",
+        "next": "invitation"
+      },
+      "second": {
+        "text": "第一只杯子还没有花纹。后来有位客人把一颗纸星放在杯沿，我们便一直留着这个记号。",
+        "next": "invitation"
+      },
+      "invitation": {
+        "text": "先找窗边的杯套。记住纸星的花纹，等会儿把杯套送到温杯托盘。"
+      }
+    }
+  },
+  {
+    "id": "friend-01-active",
+    "start": "greeting",
+    "nodes": {
+      "greeting": {
+        "text": "记得先看窗边！杯套上那颗金色的纸星，正朝着进门的方向。"
+      }
+    }
+  },
+  {
+    "id": "friend-01-completed",
+    "start": "greeting",
+    "nodes": {
+      "greeting": {
+        "text": "杯套和杯子刚好合上了。这只杯子收藏过很多暖意，今晚也分给你一点。"
+      }
+    }
+  },
+  {
+    "id": "friend-01-repeat",
+    "start": "greeting",
+    "nodes": {
+      "greeting": {
+        "text": "位置还在。等下起雪的时候，记得来看看窗外。"
+      }
+    }
+  },
+  {
+    "id": "friend-02-first",
+    "start": "greeting",
+    "nodes": {
+      "greeting": {
+        "text": "书架尽头请放轻脚步。今晚有一张东西从书里探出角来，像是想跟谁一起回家。",
+        "next": "conversation"
+      },
+      "conversation": {
+        "text": "你更想把什么留在书里？",
+        "choices": [
+          {
+            "label": "写在纸上的一句话",
+            "next": "first"
+          },
+          {
+            "label": "某一页的书签",
+            "next": "second"
+          }
+        ]
+      },
+      "first": {
+        "text": "那我懂。写给某个人的话，不一定要当晚寄出。留在原地也有意义。",
+        "next": "invitation"
+      },
+      "second": {
+        "text": "是呀，下次再翻到那一页，就会记得上次是在怎样的风声里读它的。",
+        "next": "invitation"
+      },
+      "invitation": {
+        "text": "先想想谜面，再去左侧找旧目录册。找到它之后，带着发现到右边的借阅桌。"
+      }
+    }
+  },
+  {
+    "id": "friend-02-active",
+    "start": "greeting",
+    "nodes": {
+      "greeting": {
+        "text": "目录册在左侧。书页用一枚压了雪纹的卡纸分开，拉出来就能看见夹层。"
+      }
+    }
+  },
+  {
+    "id": "friend-02-completed",
+    "start": "greeting",
+    "nodes": {
+      "greeting": {
+        "text": "谢谢你帮我找到它。那段一直没寄出的话，可以留在你的旅途中。"
+      }
+    }
+  },
+  {
+    "id": "friend-02-repeat",
+    "start": "greeting",
+    "nodes": {
+      "greeting": {
+        "text": "我在你的借阅记录旁画了一颗小星。下次来，翻开第十二页看看。"
+      }
+    }
+  },
+  {
+    "id": "friend-03-first",
+    "start": "greeting",
+    "nodes": {
+      "greeting": {
+        "text": "包装纸在等最后一圈丝带。先取丝带，再到包礼台，我就有空给你听最后一声铃。",
+        "next": "conversation"
+      },
+      "conversation": {
+        "text": "你想把盒子包成什么模样？",
+        "choices": [
+          {
+            "label": "像空中的夜色",
+            "next": "first"
+          },
+          {
+            "label": "像窗里的灯火",
+            "next": "second"
+          }
+        ]
+      },
+      "first": {
+        "text": "我选了深蓝丝带。把它从结里拉出来，像拉出一条细细的夜空。",
+        "next": "invitation"
+      },
+      "second": {
+        "text": "那可以把金铃放在打好的结上。我已经把深蓝丝带放上架子，金色在它上面最亮。",
+        "next": "invitation"
+      },
+      "invitation": {
+        "text": "先去左侧的丝带架，再到右侧包礼台。做完回来告诉我用的是哪一种颜色。"
+      }
+    }
+  },
+  {
+    "id": "friend-03-active",
+    "start": "greeting",
+    "nodes": {
+      "greeting": {
+        "text": "取丝带在左，包礼台在右。打结之后回来找我，要先记住颜色。"
+      }
+    }
+  },
+  {
+    "id": "friend-03-completed",
+    "start": "greeting",
+    "nodes": {
+      "greeting": {
+        "text": "包装好了。把金色铃铛带走吧，盒子里最值得留下的就是它的声音。"
+      }
+    }
+  },
+  {
+    "id": "friend-03-repeat",
+    "start": "greeting",
+    "nodes": {
+      "greeting": {
+        "text": "听见铃了吗？等你的礼物送到，接的人也会听见。"
+      }
+    }
+  },
+  {
+    "id": "friend-04-first",
+    "start": "greeting",
+    "nodes": {
+      "greeting": {
+        "text": "面团醒了，雪还没有停。最后一盘小姜饼要留一点特别的香气。",
+        "next": "conversation"
+      },
+      "conversation": {
+        "text": "你想试试看哪一口的味道？",
+        "choices": [
+          {
+            "label": "看看糖霜",
+            "next": "first"
+          },
+          {
+            "label": "闻闻烤炉旁的面团",
+            "next": "second"
+          }
+        ]
+      },
+      "first": {
+        "text": "像落雪一样白。我的秘诀藏在糖霜下面，是一点烤热的橙皮香。",
+        "next": "invitation"
+      },
+      "second": {
+        "text": "香吧？这盘刚撒了橙皮屑，炉门一开，应该整个店里都会闻见。",
+        "next": "invitation"
+      },
+      "invitation": {
+        "text": "先替我想起那种香气，再去左侧香料盘拣原料，最后把姜饼送到右侧冷却架。"
+      }
+    }
+  },
+  {
+    "id": "friend-04-active",
+    "start": "greeting",
+    "nodes": {
+      "greeting": {
+        "text": "刚闻到的香气留在香料盘里。顺着烤炉两侧走，就能找到冷却架。"
+      }
+    }
+  },
+  {
+    "id": "friend-04-completed",
+    "start": "greeting",
+    "nodes": {
+      "greeting": {
+        "text": "这一只的糖霜画歪了，正像它在向你挥手。最可爱的一只留给你。"
+      }
+    }
+  },
+  {
+    "id": "friend-04-repeat",
+    "start": "greeting",
+    "nodes": {
+      "greeting": {
+        "text": "新一炉还在烤。姜饼戴着你选的香味，记得带它去看今晚的雪。"
+      }
+    }
+  },
+  {
+    "id": "friend-05-first",
+    "start": "greeting",
+    "nodes": {
+      "greeting": {
+        "text": "冬天也有颜色。白花容易被雪藏住，所以我想在它旁边留一枝不会褪色的绿。",
+        "next": "conversation"
+      },
+      "conversation": {
+        "text": "你想把花束放到哪里？",
+        "choices": [
+          {
+            "label": "门前，迎接归来的人",
+            "next": "first"
+          },
+          {
+            "label": "窗边，陪我们看雪",
+            "next": "second"
+          }
+        ]
+      },
+      "first": {
+        "text": "那就选一枝雪松。人从门边走过，也能闻到一点清亮的香。",
+        "next": "invitation"
+      },
+      "second": {
+        "text": "窗边需要一枝不会褪绿的雪松。暮色一沉，衬在白花后头特别好看。",
+        "next": "invitation"
+      },
+      "invitation": {
+        "text": "先去左边找到枝叶。回来告诉我那是什么，再到右侧的花束台把它扎好。"
+      }
+    }
+  },
+  {
+    "id": "friend-05-active",
+    "start": "greeting",
+    "nodes": {
+      "greeting": {
+        "text": "白花旁边要留一枝常绿的枝叶。它在左边，上面还有细细的针叶。"
+      }
+    }
+  },
+  {
+    "id": "friend-05-completed",
+    "start": "greeting",
+    "nodes": {
+      "greeting": {
+        "text": "手心这点绿意归你了。捧着它回到雪里，也记得给自己留一小段春天。"
+      }
+    }
+  },
+  {
+    "id": "friend-05-repeat",
+    "start": "greeting",
+    "nodes": {
+      "greeting": {
+        "text": "花束要避开暖炉摆放。放在窗边，能再多陪你好几天。"
+      }
+    }
+  },
+  {
+    "id": "friend-06-first",
+    "start": "greeting",
+    "nodes": {
+      "greeting": {
+        "text": "最后一封邮袋就要封口。有一张明信片还没有压上邮戳，它的收件日写着下一场雪。",
+        "next": "conversation"
+      },
+      "conversation": {
+        "text": "要在卡片背后留一句什么？",
+        "choices": [
+          {
+            "label": "等初雪时再读",
+            "next": "first"
+          },
+          {
+            "label": "收到时请想起路灯",
+            "next": "second"
+          }
+        ]
+      },
+      "first": {
+        "text": "好，我把这句话放在最上面。这样的卡片值得慢慢等。",
+        "next": "invitation"
+      },
+      "second": {
+        "text": "那我会记得调暗邮局的灯，给窗口外的路灯留一点位置。",
+        "next": "invitation"
+      },
+      "invitation": {
+        "text": "翻开左侧的邮戳盒，再去右侧的分拣柜把明信片放好。办妥了记得回来。"
+      }
+    }
+  },
+  {
+    "id": "friend-06-active",
+    "start": "greeting",
+    "nodes": {
+      "greeting": {
+        "text": "左侧那盒是今日的邮戳，右侧的格子等你放好卡片。做完就回来。"
+      }
+    }
+  },
+  {
+    "id": "friend-06-completed",
+    "start": "greeting",
+    "nodes": {
+      "greeting": {
+        "text": "它今晚不装进邮袋了。你带着它，等下一场雪再取出来。"
+      }
+    }
+  },
+  {
+    "id": "friend-06-repeat",
+    "start": "greeting",
+    "nodes": {
+      "greeting": {
+        "text": "新的邮袋已经系好。未经过邮局的祝福，也有自己的抵达方式。"
+      }
+    }
+  },
+  {
+    "id": "friend-06-sign-off",
+    "start": "greeting",
+    "nodes": {
+      "greeting": {
+        "text": "你帮我把日期留空了。下一场雪落下来，记得替这份问候签一个再见。"
+      }
+    }
+  },
+  {
+    "id": "friend-07-first",
+    "start": "greeting",
+    "nodes": {
+      "greeting": {
+        "text": "谱架上的风声太响，盖住了音乐盒的最后一拍。你愿意替我把它找回来吗？",
+        "next": "conversation"
+      },
+      "conversation": {
+        "text": "要先听旋律还是看谱架？",
+        "choices": [
+          {
+            "label": "先听旋律",
+            "next": "first"
+          },
+          {
+            "label": "先看看谱架",
+            "next": "second"
+          }
+        ]
+      },
+      "first": {
+        "text": "先是一声轻轻的叮，再是低低的咚，最后回到一声叮。",
+        "next": "invitation"
+      },
+      "second": {
+        "text": "纸尾用三个字标着节奏，叮、咚、叮。先记住它，再替我找旧谱。",
+        "next": "invitation"
+      },
+      "invitation": {
+        "text": "先说出那三声的顺序，随后去左侧的旧曲谱架。回来后，我们一起读一遍。"
+      }
+    }
+  },
+  {
+    "id": "friend-07-active",
+    "start": "greeting",
+    "nodes": {
+      "greeting": {
+        "text": "口令是三声。旧谱靠着左边的架子，最底下那一页正等你。"
+      }
+    }
+  },
+  {
+    "id": "friend-07-completed",
+    "start": "greeting",
+    "nodes": {
+      "greeting": {
+        "text": "最后一拍回来了。这一段旋律留在音乐盒里，什么时候想听，都可以把它打开。"
+      }
+    }
+  },
+  {
+    "id": "friend-07-repeat",
+    "start": "greeting",
+    "nodes": {
+      "greeting": {
+        "text": "谢谢你留出的最后一拍。我决定给新曲子也留一小段空白。"
+      }
+    }
+  },
+  {
+    "id": "friend-07-rehearsal",
+    "start": "greeting",
+    "nodes": {
+      "greeting": {
+        "text": "叮、咚、叮。读到最后时停一小会儿，就能听见换气一样的风声。"
+      }
+    }
+  },
+  {
+    "id": "friend-08-first",
+    "start": "greeting",
+    "nodes": {
+      "greeting": {
+        "text": "冰湖很安静。去年我们在这扇窗边看见一粒亮点，今年它又来等人捡起。",
+        "next": "conversation"
+      },
+      "conversation": {
+        "text": "隔着玻璃，你会先看哪里？",
+        "choices": [
+          {
+            "label": "往远处看",
+            "next": "first"
+          },
+          {
+            "label": "看冰上的倒影",
+            "next": "second"
+          }
+        ]
+      },
+      "first": {
+        "text": "远处的光在黑夜里闪一下，很小。仔细抬头，也能在天空中找到它。",
+        "next": "invitation"
+      },
+      "second": {
+        "text": "倒影比天上更近，像有人把一颗小星星放在地上。",
+        "next": "invitation"
+      },
+      "invitation": {
+        "text": "去左边的观湖窗看看，回来告诉我倒影像什么，再去右侧灯台寻找留下的小东西。"
+      }
+    }
+  },
+  {
+    "id": "friend-08-active",
+    "start": "greeting",
+    "nodes": {
+      "greeting": {
+        "text": "观湖窗左边朝着冰面。右边有一座灯台，等你答完谜再去找它。"
+      }
+    }
+  },
+  {
+    "id": "friend-08-completed",
+    "start": "greeting",
+    "nodes": {
+      "greeting": {
+        "text": "镜子似的湖面替天空记了这一笔。把那枚冬夜星辰收好，今夜你也照亮了一小段路。"
+      }
+    }
+  },
+  {
+    "id": "friend-08-repeat",
+    "start": "greeting",
+    "nodes": {
+      "greeting": {
+        "text": "出门前还可以往窗子看一眼。愿你下回遇见的冬夜也有足够多的星。"
+      }
+    }
+  }
+]

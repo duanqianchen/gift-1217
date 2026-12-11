@@ -23,7 +23,7 @@ test('activates a real WebGL2 scene and releases it across repeated opens', asyn
 }) => {
   const requests: string[] = [];
   page.on('request', (request) => requests.push(request.url()));
-  await page.goto('./');
+  await page.goto('./?view=diagnostics');
   await expect(page.locator('#crystal-ball')).toHaveAttribute(
     'data-crystal-state',
     'idle',
@@ -74,7 +74,7 @@ test('activates a real WebGL2 scene and releases it across repeated opens', asyn
 test('reports WebGL2 context loss and creates a working scene on retry', async ({
   page,
 }) => {
-  await page.goto('./');
+  await page.goto('./?view=diagnostics');
   const probe = await loadCrystal(page);
   const canvas = probe.locator('canvas');
   const simulated = await canvas.evaluate((node) => {
@@ -98,7 +98,7 @@ test('reports WebGL2 context loss and creates a working scene on retry', async (
 test('supports camera controls, building lights and delivery', async ({
   page,
 }) => {
-  await page.goto('./');
+  await page.goto('./?view=diagnostics');
   const probe = await loadCrystal(page);
   const start = await readStat(page, 'rotation');
   await probe.getByRole('button', { name: '向右旋转' }).press('Space');
@@ -146,7 +146,7 @@ test('handles a one-finger drag and two-finger pinch in mobile Chromium', async 
     browserName !== 'chromium',
     'Multi-touch event injection is available through the Chromium DevTools protocol.',
   );
-  await page.goto('./');
+  await page.goto('./?view=diagnostics');
   const probe = await loadCrystal(page);
   const canvas = probe.locator('canvas');
   await canvas.scrollIntoViewIfNeeded();
@@ -205,7 +205,7 @@ test('plays selected high-bitrate media, reads a byte range and resumes after re
   expect(partial.headers()['content-range']).toMatch(/^bytes 0-63\/\d+$/);
   expect((await partial.body()).byteLength).toBe(64);
 
-  await page.goto('./');
+  await page.goto('./?view=diagnostics');
   const player = page.locator('#media-quality-player');
   const play = page.locator('#media-quality-play');
   await expect(player).not.toHaveAttribute('src');
@@ -265,7 +265,7 @@ test('reports media network failure and plays successfully on an explicit retry'
 }) => {
   const fixture = '**/assets/demo/quality-avc.mp4';
   await page.route(fixture, (route) => route.abort('failed'));
-  await page.goto('./');
+  await page.goto('./?view=diagnostics');
   await page.locator('#media-quality-play').tap();
   const status = page.locator('#media-quality-status');
   await expect(status).toHaveAttribute('data-state', 'error', {
@@ -287,7 +287,7 @@ test('keeps the quick playback fixture detached until the user starts it', async
 }) => {
   const requests: string[] = [];
   page.on('request', (request) => requests.push(request.url()));
-  await page.goto('./');
+  await page.goto('./?view=diagnostics');
   await expect(page.locator('#test-video')).not.toHaveAttribute('src');
   expect(
     requests.some((url) => /\/assets\/demo\/playback\.mp4$/.test(url)),

@@ -1,78 +1,60 @@
-import './App.css';
-import { friends } from './config/friends';
-import { CrystalBallProbe } from './features/crystal-ball/CrystalBallProbe';
-import { BrowserChecks } from './features/diagnostics/BrowserChecks';
-import { WinterCanvas } from './features/game-2d/WinterCanvas';
-import { MediaQualityProbe } from './features/media-quality/MediaQualityProbe';
+import { Component, lazy, Suspense, type ReactNode } from 'react';
+
+const DiagnosticsPage = lazy(() => import('./DiagnosticsPage'));
+const TownGame = lazy(() => import('./features/town/ui/TownGame'));
+const diagnosticsAnchors = new Set([
+  '#diagnostics',
+  '#crystal-ball',
+  '#media-quality',
+  '#browser-checks',
+]);
+
+class RouteRecovery extends Component<
+  { children: ReactNode; diagnostics: boolean },
+  { failed: boolean }
+> {
+  state = { failed: false };
+
+  static getDerivedStateFromError() {
+    return { failed: true };
+  }
+
+  render() {
+    if (!this.state.failed) return this.props.children;
+    return (
+      <main
+        className="app-loading app-loading--recovery"
+        data-testid="town-route-error"
+      >
+        <h1>{this.props.diagnostics ? '设备诊断未能加载' : '小镇未能加载'}</h1>
+        <p role="status">请刷新页面后再试。原有进度仍可从主菜单继续。</p>
+        <button type="button" onClick={() => window.location.reload()}>
+          刷新页面
+        </button>
+        <a href={this.props.diagnostics ? './' : '?view=diagnostics'}>
+          {this.props.diagnostics ? '返回游戏' : '设备诊断'}
+        </a>
+      </main>
+    );
+  }
+}
 
 export default function App() {
+  const url = new URL(window.location.href);
+  const diagnostics =
+    url.searchParams.get('view') === 'diagnostics' ||
+    diagnosticsAnchors.has(url.hash);
   return (
-    <div className="site">
-      <header className="masthead shell">
-        <div className="masthead__brand">
-          <span className="masthead__mark" aria-hidden="true">
-            <span className="winter-star" />
-          </span>
-          <span>冬日小镇</span>
-        </div>
-        <span className="masthead__phase">Phase 1 · 部署预览</span>
-      </header>
-
-      <main className="shell">
-        <section className="hero" aria-labelledby="page-title">
-          <div className="hero__intro">
-            <h1 className="hero__title" id="page-title">
-              <span className="hero__title-line">
-                <span className="hero__ordinal">第</span>
-                <span className="hero__number">1217</span>
-              </span>
-              <span className="hero__title-line">号礼物</span>
-            </h1>
-            <p className="hero__description">
-              用手机微信打开本页，测试触控、实时 3D 和音视频。
-            </p>
-            <a className="hero__link" href="#browser-checks">
-              前往设备测试
-              <span className="hero__arrow" aria-hidden="true" />
-            </a>
-          </div>
-
-          <WinterCanvas />
-        </section>
-
-        <CrystalBallProbe />
-
-        <section
-          className="checks"
-          id="browser-checks"
-          aria-labelledby="checks-title"
-        >
-          <div className="checks__heading">
-            <h2 id="checks-title">设备测试</h2>
-            <span className="checks__rule" aria-hidden="true" />
-          </div>
-
-          <BrowserChecks />
-        </section>
-
-        <MediaQualityProbe />
-      </main>
-
-      <footer className="site-footer shell">
-        <details className="config-details">
-          <summary className="config-details__summary">
-            <span>人物配置</span>
-            <span className="config-details__count">
-              已读取 {friends.length} 位占位角色
-            </span>
-          </summary>
-          <ul className="config-details__list">
-            {friends.map((friend) => (
-              <li key={friend.id}>{friend.name}</li>
-            ))}
-          </ul>
-        </details>
-      </footer>
-    </div>
+    <RouteRecovery diagnostics={diagnostics}>
+      <Suspense
+        fallback={
+          <p className="app-loading" role="status">
+            正在打开《第1217号礼物》…
+          </p>
+        }
+      >
+        {diagnostics ? <DiagnosticsPage /> : <TownGame />}
+      </Suspense>
+    </RouteRecovery>
   );
 }

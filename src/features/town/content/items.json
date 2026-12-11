@@ -1,0 +1,82 @@
+[
+  {
+    "id": "item-memory-mug",
+    "name": "记忆咖啡杯",
+    "icon": "☕",
+    "iconAsset": "assets/town/icons/memory-mug.png",
+    "description": "杯沿有一粒金色的星。握在手里，仿佛又坐回灯下临窗的位置。",
+    "friendId": "friend-01",
+    "questId": "quest-cafe",
+    "videoId": "video-friend-01"
+  },
+  {
+    "id": "item-unsent-letter",
+    "name": "未寄出的信",
+    "icon": "✉",
+    "iconAsset": "assets/town/icons/unsent-letter.png",
+    "description": "折了两折的蜡白纸。封口还空着，留给某一天才说得出口的话。",
+    "friendId": "friend-02",
+    "questId": "quest-library",
+    "videoId": "video-friend-02"
+  },
+  {
+    "id": "item-golden-bell",
+    "name": "金色铃铛",
+    "icon": "🔔",
+    "iconAsset": "assets/town/icons/golden-bell.png",
+    "description": "深蓝丝带绕过金铃，轻轻晃动时像第一阵落雪碰到窗台。",
+    "friendId": "friend-03",
+    "questId": "quest-gift-shop",
+    "videoId": "video-friend-03"
+  },
+  {
+    "id": "item-ginger-friend",
+    "name": "姜饼小人",
+    "icon": "🍪",
+    "iconAsset": "assets/town/icons/ginger-friend.png",
+    "description": "姜饼边缘烤得焦亮，背面还沾着一点橙香糖霜。",
+    "friendId": "friend-04",
+    "questId": "quest-bakery",
+    "videoId": "video-friend-04"
+  },
+  {
+    "id": "item-winter-bouquet",
+    "name": "冬日花束",
+    "icon": "💐",
+    "iconAsset": "assets/town/icons/winter-bouquet.png",
+    "description": "雪松、白花和一缕花纸扎在一起，就算漫天积雪，也能抱一束绿意。",
+    "friendId": "friend-05",
+    "questId": "quest-florist",
+    "videoId": "video-friend-05"
+  },
+  {
+    "id": "item-mystery-postcard",
+    "name": "神秘明信片",
+    "icon": "📮",
+    "iconAsset": "assets/town/icons/mystery-postcard.png",
+    "description": "邮戳只有一枚雪花。收件人写着「下一场雪中偶遇的你」。",
+    "friendId": "friend-06",
+    "questId": "quest-post-office",
+    "videoId": "video-friend-06"
+  },
+  {
+    "id": "item-music-box",
+    "name": "音乐盒",
+    "icon": "♪",
+    "iconAsset": "assets/town/icons/music-box.png",
+    "description": "只要旋紧发条，叮、咚、叮会依次响起。最后那一点停顿像给下一句留的空位。",
+    "friendId": "friend-07",
+    "questId": "quest-music-room",
+    "videoId": "video-friend-07"
+  },
+  {
+    "id": "item-winter-night-star",
+    "name": "冬夜星辰",
+    "icon": "⭐",
+    "iconAsset": "assets/town/icons/winter-night-star.png",
+    "description": "一枚从旧木窗框里取出的暖金星形物，微亮处像今夜湖面看见的一束光。",
+    "friendId": "friend-08",
+    "questId": "quest-ice-cabin",
+    "videoId": "video-friend-08"
+  }
+]

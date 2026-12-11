@@ -1,0 +1,114 @@
+[
+  {
+    "id": "cafe-sleeve",
+    "label": "窗边的杯套",
+    "sceneId": "cafe",
+    "x": 125,
+    "y": 157
+  },
+  {
+    "id": "cafe-tray",
+    "label": "温杯托盘",
+    "sceneId": "cafe",
+    "x": 355,
+    "y": 157
+  },
+  {
+    "id": "library-catalogue",
+    "label": "旧目录册",
+    "sceneId": "library",
+    "x": 125,
+    "y": 157
+  },
+  {
+    "id": "library-return",
+    "label": "借阅桌",
+    "sceneId": "library",
+    "x": 355,
+    "y": 157
+  },
+  {
+    "id": "gift-ribbon",
+    "label": "丝带架",
+    "sceneId": "gift-shop",
+    "x": 125,
+    "y": 157
+  },
+  {
+    "id": "gift-counter",
+    "label": "包礼台",
+    "sceneId": "gift-shop",
+    "x": 355,
+    "y": 157
+  },
+  {
+    "id": "bakery-spice",
+    "label": "香料盘",
+    "sceneId": "bakery",
+    "x": 125,
+    "y": 157
+  },
+  {
+    "id": "bakery-rack",
+    "label": "冷却架",
+    "sceneId": "bakery",
+    "x": 355,
+    "y": 157
+  },
+  {
+    "id": "florist-sprig",
+    "label": "冬松枝篮",
+    "sceneId": "florist",
+    "x": 125,
+    "y": 157
+  },
+  {
+    "id": "florist-wrap",
+    "label": "花束台",
+    "sceneId": "florist",
+    "x": 355,
+    "y": 157
+  },
+  {
+    "id": "post-stamp",
+    "label": "雪花邮戳盒",
+    "sceneId": "post-office",
+    "x": 125,
+    "y": 157
+  },
+  {
+    "id": "post-sorter",
+    "label": "分拣柜",
+    "sceneId": "post-office",
+    "x": 355,
+    "y": 157
+  },
+  {
+    "id": "music-score",
+    "label": "旧曲谱架",
+    "sceneId": "music-room",
+    "x": 125,
+    "y": 157
+  },
+  {
+    "id": "music-instrument",
+    "label": "练习谱架",
+    "sceneId": "music-room",
+    "x": 355,
+    "y": 157
+  },
+  {
+    "id": "lake-window",
+    "label": "观湖窗",
+    "sceneId": "ice-cabin",
+    "x": 125,
+    "y": 157
+  },
+  {
+    "id": "lake-lantern",
+    "label": "守夜灯台",
+    "sceneId": "ice-cabin",
+    "x": 355,
+    "y": 157
+  }
+]

@@ -1,0 +1,98 @@
+{
+  "width": 1152,
+  "height": 864,
+  "spawn": { "sceneId": "town", "x": 576, "y": 720 },
+  "plaza": { "x": 576, "y": 470, "label": "中央圣诞广场" },
+  "gate": { "x": 576, "y": 194, "label": "神秘礼物屋", "theme": "gate" },
+  "room": {
+    "width": 480,
+    "height": 336,
+    "spawnX": 240,
+    "spawnY": 264,
+    "exitX": 240,
+    "exitY": 307
+  },
+  "player": { "label": "旅人", "sprite": "placeholder:player" },
+  "locations": [
+    {
+      "id": "cafe",
+      "label": "咖啡馆",
+      "x": 138,
+      "y": 194,
+      "friendId": "friend-01",
+      "theme": "coffee",
+      "roof": "#784858",
+      "wall": "#7e5f6c"
+    },
+    {
+      "id": "library",
+      "label": "图书馆",
+      "x": 355,
+      "y": 194,
+      "friendId": "friend-02",
+      "theme": "books",
+      "roof": "#504d75",
+      "wall": "#596480"
+    },
+    {
+      "id": "gift-shop",
+      "label": "礼品店",
+      "x": 798,
+      "y": 194,
+      "friendId": "friend-03",
+      "theme": "gifts",
+      "roof": "#724458",
+      "wall": "#66566e"
+    },
+    {
+      "id": "bakery",
+      "label": "面包房",
+      "x": 1016,
+      "y": 194,
+      "friendId": "friend-04",
+      "theme": "bread",
+      "roof": "#885848",
+      "wall": "#906c63"
+    },
+    {
+      "id": "florist",
+      "label": "花店",
+      "x": 138,
+      "y": 664,
+      "friendId": "friend-05",
+      "theme": "flowers",
+      "roof": "#3a6674",
+      "wall": "#527d7a"
+    },
+    {
+      "id": "post-office",
+      "label": "邮局",
+      "x": 355,
+      "y": 664,
+      "friendId": "friend-06",
+      "theme": "mail",
+      "roof": "#6b4b62",
+      "wall": "#75606d"
+    },
+    {
+      "id": "music-room",
+      "label": "音乐屋",
+      "x": 798,
+      "y": 664,
+      "friendId": "friend-07",
+      "theme": "music",
+      "roof": "#50496b",
+      "wall": "#625d7d"
+    },
+    {
+      "id": "ice-cabin",
+      "label": "冰湖小屋",
+      "x": 1016,
+      "y": 664,
+      "friendId": "friend-08",
+      "theme": "lake",
+      "roof": "#386676",
+      "wall": "#4f7281"
+    }
+  ]
+}
