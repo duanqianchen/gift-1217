@@ -1,0 +1,42 @@
+[
+  {
+    "videoId": "video-friend-01",
+    "access": "public",
+    "path": "quality-avc.mp4"
+  },
+  {
+    "videoId": "video-friend-02",
+    "access": "public",
+    "path": "quality-avc.mp4"
+  },
+  {
+    "videoId": "video-friend-03",
+    "access": "public",
+    "path": "quality-avc.mp4"
+  },
+  {
+    "videoId": "video-friend-04",
+    "access": "public",
+    "path": "quality-avc.mp4"
+  },
+  {
+    "videoId": "video-friend-05",
+    "access": "public",
+    "path": "quality-avc.mp4"
+  },
+  {
+    "videoId": "video-friend-06",
+    "access": "public",
+    "path": "quality-avc.mp4"
+  },
+  {
+    "videoId": "video-friend-07",
+    "access": "public",
+    "path": "quality-avc.mp4"
+  },
+  {
+    "videoId": "video-friend-08",
+    "access": "public",
+    "path": "quality-avc.mp4"
+  }
+]

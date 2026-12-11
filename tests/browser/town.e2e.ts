@@ -409,7 +409,7 @@ test('plays all eight quests from a fresh start, retries choices, resumes, and o
   });
   await password.fill('1217');
   await verify.click();
-  const transition = page.getByTestId('chapter-transition');
+  const transition = page.getByTestId('crystal-chapter');
   await expect(transition).toBeVisible();
   expect(
     await page.evaluate(() =>

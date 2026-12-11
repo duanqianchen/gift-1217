@@ -72,6 +72,7 @@ export interface ItemProgress {
 export interface VideoProgress {
   unlocked: boolean;
   watched: boolean;
+  resumeSeconds?: number;
 }
 
 export interface TownSave {

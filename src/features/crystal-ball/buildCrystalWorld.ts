@@ -1,4 +1,5 @@
 import {
+  AdditiveBlending,
   AmbientLight,
   BoxGeometry,
   BufferAttribute,
@@ -27,17 +28,27 @@ import {
   Scene,
   Shape,
   SphereGeometry,
+  SRGBColorSpace,
   TorusGeometry,
   Vector3,
   type Material,
 } from 'three';
-import type { BuildingId } from './crystalBuildings';
+import {
+  buildChapterVillage,
+  type CrystalBuilding,
+} from './buildChapterVillage';
+import type {
+  BuildingId,
+  ChapterBuildingId,
+  CrystalVariant,
+  DiagnosticBuildingId,
+} from './crystalBuildings';
 
 const floorHeight = -0.78;
 const glassCenter = 0.4;
 const foreground = '#102633';
 const buildingLayout: Record<
-  BuildingId,
+  DiagnosticBuildingId,
   { x: number; z: number; rotation: number; scale: number; color: string }
 > = {
   inn: { x: -0.65, z: 0.4, rotation: 0.2, scale: 0.9, color: '#943c42' },
@@ -89,7 +100,7 @@ function buildVillage(scene: Scene) {
   );
   const starGeometry = new OctahedronGeometry(0.09);
 
-  function createBuilding(id: BuildingId) {
+  function createBuilding(id: DiagnosticBuildingId): CrystalBuilding {
     const layout = buildingLayout[id];
     const building = new Group();
     building.name = id;
@@ -109,8 +120,9 @@ function buildVillage(scene: Scene) {
       emissiveIntensity: 0,
     });
     const wall = mesh(building, wallGeometry, wallMaterial, 0, 0.31, 0);
-    mesh(building, roofGeometry, roof, 0, 0.61, 0);
-    mesh(building, roofGeometry, snow, 0, 0.675, 0).scale.set(1.05, 0.96, 1.02);
+    const roofMesh = mesh(building, roofGeometry, roof, 0, 0.61, 0);
+    const roofSnow = mesh(building, roofGeometry, snow, 0, 0.675, 0);
+    roofSnow.scale.set(1.05, 0.96, 1.02);
     mesh(building, doorGeometry, wood, 0, 0.155, 0.355);
     const frames = new InstancedMesh(frameGeometry, trim, 8);
     const panes = new InstancedMesh(
@@ -146,7 +158,9 @@ function buildVillage(scene: Scene) {
     const doorstep = new Object3D();
     doorstep.position.set(0, 0.21, 0.57);
     building.add(light, doorstep);
-    return { wall, window, light, doorstep };
+    const selection = [wall, roofMesh, roofSnow];
+    for (const piece of selection) piece.userData.buildingId = id;
+    return { wall, window, light, doorstep, selection };
   }
 
   const buildings = {
@@ -157,8 +171,8 @@ function buildVillage(scene: Scene) {
   return buildings;
 }
 
-function plantForest(scene: Scene) {
-  const trees = [
+function plantForest(scene: Scene, variant: CrystalVariant) {
+  const diagnosticTrees = [
     [-1.15, 0.63, 0.76],
     [-1.38, 0.23, 0.57],
     [-1.2, -0.47, 0.76],
@@ -171,6 +185,20 @@ function plantForest(scene: Scene) {
     [0.96, 0.99, 0.62],
     [-0.78, 1.04, 0.59],
   ];
+  const chapterTrees = [
+    [-1.43, 0.36, 0.38],
+    [-1.4, -0.44, 0.47],
+    [-1.12, -0.88, 0.57],
+    [-0.42, -1.39, 0.51],
+    [0.4, -1.37, 0.51],
+    [1.14, -0.89, 0.53],
+    [1.42, -0.33, 0.5],
+    [1.41, 0.44, 0.42],
+    [0.88, 1.15, 0.42],
+    [-0.49, 1.28, 0.51],
+    [-1.05, 1.05, 0.43],
+  ];
+  const trees = variant === 'chapter' ? chapterTrees : diagnosticTrees;
   const trunk = new InstancedMesh(
     new CylinderGeometry(0.046, 0.06, 0.27, 6),
     new MeshStandardMaterial({ color: '#584433', roughness: 0.96 }),
@@ -276,15 +304,154 @@ function addSnowParticles(scene: Scene) {
   };
 }
 
-export function buildCrystalWorld() {
+function createChapterBackdrop() {
+  const width = 96;
+  const pixels = new Uint8Array(width * width * 4);
+  for (let y = 0; y < width; y++) {
+    for (let x = 0; x < width; x++) {
+      const u = x / (width - 1);
+      const v = y / (width - 1);
+      const distance = Math.hypot((u - 0.5) * 3.8, (v - 0.6) * 4.5);
+      const glow = Math.exp(-0.52 * distance * distance);
+      const i = (y * width + x) * 4;
+      pixels[i] = 6 + 17 * glow;
+      pixels[i + 1] = 16 + 29 * glow;
+      pixels[i + 2] = 30 + 37 * glow;
+      pixels[i + 3] = 255;
+    }
+  }
+  const backdrop = new DataTexture(pixels, width, width);
+  backdrop.colorSpace = SRGBColorSpace;
+  backdrop.minFilter = LinearFilter;
+  backdrop.magFilter = LinearFilter;
+  backdrop.needsUpdate = true;
+  return backdrop;
+}
+
+function createArrivalSparks(scene: Scene, sprite: DataTexture) {
+  const count = 24;
+  const position = new BufferAttribute(new Float32Array(count * 3), 3).setUsage(
+    DynamicDrawUsage,
+  );
+  const geometry = new BufferGeometry().setAttribute('position', position);
+  const material = new PointsMaterial({
+    color: '#ffcc81',
+    size: 0.042,
+    map: sprite,
+    transparent: true,
+    blending: AdditiveBlending,
+    depthWrite: false,
+    depthTest: false,
+  });
+  const sparks = new Points(geometry, material);
+  sparks.visible = false;
+  sparks.frustumCulled = false;
+  scene.add(sparks);
+  return (center: Vector3, progress: number) => {
+    if (progress >= 1) {
+      sparks.visible = false;
+      return;
+    }
+    sparks.visible = true;
+    sparks.position.copy(center);
+    material.opacity = 1 - progress ** 2;
+    material.size = 0.036 * (1 - 0.7 * progress);
+    for (let i = 0; i < count; i++) {
+      const angle = i * 2.3999632;
+      const radius = (0.05 + 0.36 * progress) * (0.45 + (i % 9) / 15);
+      position.setXYZ(
+        i,
+        Math.cos(angle) * radius,
+        (0.19 + (i % 6) * 0.032) * Math.sin(progress * Math.PI * 0.78),
+        Math.sin(angle) * radius,
+      );
+    }
+    position.needsUpdate = true;
+  };
+}
+
+function batchVillageModels(scene: Scene) {
+  scene.updateMatrixWorld(true);
+  const groups = new Map<string, Mesh<BufferGeometry, Material>[]>();
+  scene.traverse((object) => {
+    if (
+      !(object instanceof Mesh) ||
+      object instanceof InstancedMesh ||
+      Array.isArray(object.material)
+    )
+      return;
+    const key = `${object.geometry.uuid}:${object.material.uuid}`;
+    const group = groups.get(key);
+    if (group) group.push(object);
+    else groups.set(key, [object]);
+  });
+  for (const models of groups.values()) {
+    if (models.length < 2) continue;
+    const [source] = models;
+    const batch = new InstancedMesh(
+      source.geometry,
+      source.material,
+      models.length,
+    );
+    models.forEach((model, index) => {
+      batch.setMatrixAt(index, model.matrixWorld);
+      // The original transforms can still be raycast for building selection.
+      model.visible = false;
+    });
+    scene.add(batch);
+  }
+}
+
+interface CrystalWorld<Id extends BuildingId = never> {
+  scene: Scene;
+  glass: Mesh<SphereGeometry, MeshPhysicalMaterial>;
+  gift: Group;
+  buildings: Partial<Record<BuildingId, CrystalBuilding>> &
+    Record<Id, CrystalBuilding>;
+  selectable: Mesh[];
+  advanceSnow(delta: number): void;
+  advanceArrival(center: Vector3, progress: number): void;
+  setBuildingLit(id: BuildingId, lit: boolean): void;
+  deliveryTarget(id: BuildingId, out: Vector3): boolean;
+  dispose(): void;
+}
+
+export function buildCrystalWorld(): CrystalWorld<DiagnosticBuildingId>;
+export function buildCrystalWorld(
+  variant: 'chapter',
+): CrystalWorld<ChapterBuildingId>;
+export function buildCrystalWorld(variant: CrystalVariant): CrystalWorld;
+export function buildCrystalWorld(
+  variant: CrystalVariant = 'diagnostic',
+): CrystalWorld {
+  const inChapter = variant === 'chapter';
   const scene = new Scene();
-  scene.background = new Color(foreground);
-  const ambient = new AmbientLight('#e2f5fc', 0.35);
-  const hemisphere = new HemisphereLight('#afedff', '#655450', 1.6);
-  const key = new DirectionalLight('#ffe8bc', 2.4);
+  const backdrop = inChapter ? createChapterBackdrop() : undefined;
+  scene.background = backdrop ?? new Color(foreground);
+  if (inChapter) scene.backgroundIntensity = 0.84;
+  const ambient = new AmbientLight('#e2f5fc', inChapter ? 0.21 : 0.35);
+  const hemisphere = new HemisphereLight(
+    '#afedff',
+    '#655450',
+    inChapter ? 0.88 : 1.6,
+  );
+  const key = new DirectionalLight('#ffe8bc', inChapter ? 2.3 : 2.4);
   key.position.set(-3.1, 6, 5.3);
-  const fill = new DirectionalLight('#94ddff', 1.1);
+  const fill = new DirectionalLight('#94ddff', inChapter ? 0.76 : 1.1);
   fill.position.set(4.2, 1.4, -3.3);
+  if (inChapter) {
+    key.castShadow = true;
+    key.shadow.camera.left = -3;
+    key.shadow.camera.right = 3;
+    key.shadow.camera.top = 3;
+    key.shadow.camera.bottom = -3;
+    key.shadow.camera.far = 15;
+    key.shadow.camera.updateProjectionMatrix();
+    key.shadow.mapSize.set(1024, 1024);
+    key.shadow.normalBias = 0.028;
+    key.shadow.autoUpdate = false;
+    key.shadow.needsUpdate = true;
+  }
   scene.add(ambient, hemisphere, key, fill);
 
   const brass = new MeshStandardMaterial({
@@ -304,9 +471,27 @@ export function buildCrystalWorld() {
   const lowerRing = new TorusGeometry(1.82, 0.026, 12, 80).rotateX(Math.PI / 2);
   mesh(scene, upperRing, brass, 0, -0.84, 0);
   mesh(scene, lowerRing, brass, 0, -1.15, 0);
+  if (inChapter) {
+    const brassBand = new CylinderGeometry(1.71, 1.84, 0.052, 80);
+    mesh(scene, brassBand, brass, 0, -1.185, 0);
+    const ridge = new TorusGeometry(1.72, 0.015, 10, 72).rotateX(Math.PI / 2);
+    mesh(scene, ridge, brass, 0, -0.978, 0);
+  }
 
-  const buildings = buildVillage(scene);
-  plantForest(scene);
+  const buildings: Partial<Record<BuildingId, CrystalBuilding>> = inChapter
+    ? buildChapterVillage(scene, floorHeight)
+    : buildVillage(scene);
+  const selectable = Object.values(buildings).flatMap((item) => item.selection);
+  plantForest(scene, variant);
+  if (inChapter) {
+    batchVillageModels(scene);
+    scene.traverse((object) => {
+      if (object instanceof Mesh && object.visible) {
+        object.castShadow = true;
+        object.receiveShadow = true;
+      }
+    });
+  }
   const gift = new Group();
   gift.visible = false;
   const wrapping = new MeshStandardMaterial({
@@ -325,9 +510,9 @@ export function buildCrystalWorld() {
     new MeshPhysicalMaterial({
       color: '#edfaff',
       transmission: 1,
-      thickness: 0.12,
+      thickness: inChapter ? 0.095 : 0.12,
       ior: 1.42,
-      roughness: 0.073,
+      roughness: inChapter ? 0.062 : 0.073,
       clearcoat: 1,
       clearcoatRoughness: 0.08,
       attenuationColor: '#b9e7f4',
@@ -337,6 +522,9 @@ export function buildCrystalWorld() {
   glass.position.y = glassCenter;
   scene.add(glass);
   const snow = addSnowParticles(scene);
+  const animateSparks = inChapter
+    ? createArrivalSparks(scene, snow.sprite)
+    : undefined;
   let disposed = false;
 
   return {
@@ -344,15 +532,24 @@ export function buildCrystalWorld() {
     glass,
     gift,
     buildings,
+    selectable,
     advanceSnow: snow.advance,
+    advanceArrival(center: Vector3, progress: number) {
+      animateSparks?.(center, progress);
+    },
     setBuildingLit(id: BuildingId, lit: boolean) {
-      const { light, window } = buildings[id];
+      const building = buildings[id];
+      if (!building) return;
+      const { light, window } = building;
       light.intensity = lit ? 1.1 : 0;
       window.emissiveIntensity = lit ? 2.1 : 0;
       window.color.set(lit ? '#ffc17c' : '#244654');
     },
     deliveryTarget(id: BuildingId, out: Vector3) {
-      buildings[id].doorstep.getWorldPosition(out);
+      const building = buildings[id];
+      if (!building) return false;
+      building.doorstep.getWorldPosition(out);
+      return true;
     },
     dispose() {
       if (disposed) return;
@@ -373,6 +570,9 @@ export function buildCrystalWorld() {
       for (const geometry of geometries) geometry.dispose();
       for (const material of materials) material.dispose();
       snow.sprite.dispose();
+      backdrop?.dispose();
+      scene.background = null;
+      scene.environment = null;
       scene.clear();
     },
   };

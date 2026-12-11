@@ -1,0 +1,95 @@
+.crystal-blessing {
+  width: min(calc(100% - 24px), 720px);
+  max-height: min(90vh, 90dvh);
+  padding: clamp(12px, 3vw, 24px);
+  border: 1px solid #b2966e;
+  border-radius: 16px;
+  background: #111e30;
+  color: #e9edf4;
+  box-shadow: 0 25px 70px #050912;
+  overscroll-behavior: contain;
+}
+
+.crystal-blessing::backdrop {
+  background: rgb(5 11 20 / 83%);
+}
+
+.crystal-blessing header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 12px;
+}
+
+.crystal-blessing h2 {
+  margin: 0;
+  color: #f4d79d;
+  font-family: var(--serif);
+  font-size: clamp(1.15rem, 5vw, 1.7rem);
+}
+
+.crystal-blessing p {
+  margin: 5px 0 10px;
+  font-size: 0.85rem;
+  color: #c1d0de;
+}
+
+.crystal-blessing header p {
+  margin-bottom: 0;
+}
+
+.crystal-blessing__screen {
+  position: relative;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  background: #080e1b;
+  border: 1px solid #475365;
+  border-radius: 8px;
+}
+
+.crystal-blessing__screen span {
+  position: absolute;
+  z-index: 1;
+  color: #e6c07f;
+  font-size: clamp(2rem, 14vw, 4rem);
+  text-shadow: 0 0 24px #e4a44d;
+  pointer-events: none;
+}
+
+.crystal-blessing__screen video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.crystal-blessing__screen[data-source='false'] video {
+  visibility: hidden;
+}
+
+.crystal-blessing button {
+  min-height: 44px;
+  padding: 5px 13px;
+  border: 1px solid #6e7688;
+  border-radius: 7px;
+  color: #f3ecd7;
+  background: #22364c;
+  font-size: 0.85rem;
+  cursor: pointer;
+}
+
+.crystal-blessing button:disabled {
+  opacity: 0.6;
+  cursor: default;
+}
+
+.crystal-blessing .crystal-blessing__play:not(:disabled) {
+  border-color: #e6c181;
+  color: #182231;
+  background: #f1cd8d;
+}

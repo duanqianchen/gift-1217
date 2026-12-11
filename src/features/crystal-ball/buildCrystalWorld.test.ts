@@ -4,6 +4,7 @@ import {
   MeshPhysicalMaterial,
   Points,
   PointsMaterial,
+  Vector3,
 } from 'three';
 import { buildCrystalWorld } from './buildCrystalWorld';
 
@@ -79,5 +80,48 @@ describe('crystal globe world', () => {
     expect(geometryDisposed).toHaveBeenCalledTimes(1);
     expect(forestDisposed).toHaveBeenCalledTimes(1);
     expect(world.scene.children).toHaveLength(0);
+  });
+
+  it('gives each chapter gift a distinct doorstep and independently lights the correct building', () => {
+    const world = buildCrystalWorld('chapter');
+    const ids = [
+      'cafe',
+      'library',
+      'gift-shop',
+      'bakery',
+      'flower-shop',
+      'post-office',
+      'music-house',
+      'ice-lake-cabin',
+    ] as const;
+    const positions: Vector3[] = [];
+    try {
+      expect(Object.keys(world.buildings).sort()).toEqual([...ids].sort());
+      const lit = new Set<string>();
+      for (const id of ids) {
+        const doorstep = new Vector3();
+        world.deliveryTarget(id, doorstep);
+        expect(doorstep.length()).toBeGreaterThan(0.5);
+        expect(
+          doorstep.clone().sub(world.glass.position).length(),
+        ).toBeLessThan(2);
+        expect(
+          positions.every((previous) => previous.distanceTo(doorstep) > 0.5),
+        ).toBe(true);
+        positions.push(doorstep);
+        world.setBuildingLit(id, true);
+        lit.add(id);
+        for (const other of ids) {
+          expect(world.buildings[other].light.intensity > 0).toBe(
+            lit.has(other),
+          );
+          expect(world.buildings[other].window.emissiveIntensity > 0).toBe(
+            lit.has(other),
+          );
+        }
+      }
+    } finally {
+      world.dispose();
+    }
   });
 });

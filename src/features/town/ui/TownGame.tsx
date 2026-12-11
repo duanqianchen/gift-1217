@@ -1,4 +1,11 @@
-import { useEffect, useEffectEvent, useRef, useState } from 'react';
+import {
+  lazy,
+  Suspense,
+  useEffect,
+  useEffectEvent,
+  useRef,
+  useState,
+} from 'react';
 import { catalog, type FriendConfig, type QuestStep } from '../content';
 import {
   advanceQuest,
@@ -37,12 +44,18 @@ import {
 import { useTownAudio } from './townAudio';
 import './Town.css';
 
+const CrystalChapter = lazy(() => import('../../crystal-ball/CrystalChapter'));
+const videoIdsByItem = Object.fromEntries(
+  Object.values(catalog.items).map(({ id, videoId }) => [id, videoId]),
+);
+
 export const TOWN_CHAPTER_EVENT = 'gift1217:chapter-change';
 const requiredItems = Object.keys(catalog.items);
 const sceneLoadTimeout = 20_000;
 const saveSchema = {
   spawn: townSpawn,
   quests: catalog.quests,
+  videoIdsByItem,
   isLocationValid(location: WorldLocation) {
     if (!Object.prototype.hasOwnProperty.call(sceneNames, location.sceneId))
       return false;
@@ -567,31 +580,39 @@ function TownPlay({
 
   if (save.chapter === 'crystal-ball')
     return (
-      <main
-        className="town-chapter"
-        data-testid="chapter-transition"
-        data-reduced={save.settings.reducedMotion}
-      >
-        <div className="town-burst" aria-hidden="true">
-          ✦
-        </div>
-        <p className="town-lobby__place">冬日小镇 · 章节完成</p>
-        <h1>门后的记忆</h1>
-        <p>八件礼物安稳地留在背包里。下一章将在真正的 3D 水晶球中继续。</p>
-        {saveState === 'error' && <p role="status">{unavailable}</p>}
-        <div className="town-lobby__actions">
-          <button
-            className="town-button town-button--primary"
-            type="button"
-            onClick={exit}
+      <Suspense
+        fallback={
+          <main
+            className="town-chapter"
+            data-testid="chapter-transition"
+            data-reduced={save.settings.reducedMotion}
           >
-            返回主菜单
-          </button>
-          <a className="town-button" href="?view=diagnostics#crystal-ball">
-            查看 3D 设备诊断
-          </a>
-        </div>
-      </main>
+            <div className="town-burst" aria-hidden="true">
+              ✦
+            </div>
+            <h1>门后的记忆</h1>
+            <p role="status">正在打开冬日记忆水晶球…</p>
+            <button className="town-button" type="button" onClick={exit}>
+              返回主菜单
+            </button>
+          </main>
+        }
+      >
+        <CrystalChapter
+          save={save}
+          videoIdsByItem={videoIdsByItem}
+          onChange={(change) => {
+            const current = liveSave.current;
+            const next = change(current);
+            if (next !== current) commit(next);
+          }}
+          onExit={exit}
+          onArrival={() =>
+            audio.play('reward', liveSave.current.settings.sound)
+          }
+          storageFailed={saveState === 'error'}
+        />
+      </Suspense>
     );
 
   return (

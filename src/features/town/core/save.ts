@@ -1,3 +1,4 @@
+import type { CrystalVideoRoutes } from './crystalProgress';
 import { giftHouseReady } from './progress';
 import type {
   QuestDefinition,
@@ -15,6 +16,7 @@ export type TownStorage = Pick<Storage, 'getItem' | 'setItem' | 'removeItem'>;
 export interface TownSaveSchema {
   spawn: TownLocation;
   quests: Readonly<Record<string, QuestDefinition>>;
+  videoIdsByItem?: CrystalVideoRoutes;
   isLocationValid?(location: TownLocation): boolean;
 }
 
@@ -99,20 +101,29 @@ function restoreProgress(
   };
 }
 
-function readVideos(value: unknown): Record<string, VideoProgress> {
-  if (!isRecord(value)) return {};
+function restoreVideos(
+  value: unknown,
+  save: TownSave,
+  routes: CrystalVideoRoutes,
+): Record<string, VideoProgress> {
   const videos: Array<[string, VideoProgress]> = [];
-  for (const [id, progress] of Object.entries(value)) {
-    if (
-      isRecord(progress) &&
-      typeof progress.unlocked === 'boolean' &&
-      typeof progress.watched === 'boolean'
-    ) {
-      videos.push([
-        id,
-        { unlocked: progress.unlocked, watched: progress.watched },
-      ]);
-    }
+  for (const [itemId, videoId] of Object.entries(routes)) {
+    if (!save.items[itemId]?.delivered) continue;
+    const previous =
+      isRecord(value) && Object.hasOwn(value, videoId)
+        ? value[videoId]
+        : undefined;
+    videos.push([
+      videoId,
+      {
+        unlocked: true,
+        watched: isRecord(previous) && previous.watched === true,
+        resumeSeconds:
+          isRecord(previous) && nonnegative(previous.resumeSeconds)
+            ? previous.resumeSeconds
+            : 0,
+      },
+    ]);
   }
   return Object.fromEntries(videos);
 }
@@ -152,7 +163,11 @@ function restoreSave(value: unknown, schema: TownSaveSchema): TownSaveRead {
         quest.itemId,
         {
           obtained: true,
-          delivered: isRecord(previous) && previous.delivered === true,
+          delivered:
+            value.chapter === 'crystal-ball' &&
+            value.passwordVerified === true &&
+            isRecord(previous) &&
+            previous.delivered === true,
         },
       ]);
     }
@@ -173,12 +188,15 @@ function restoreSave(value: unknown, schema: TownSaveSchema): TownSaveRead {
     if (typeof value.settings.reducedMotion === 'boolean')
       save.settings.reducedMotion = value.settings.reducedMotion;
   }
-  if (isRecord(value.chapter3)) {
+  if (save.chapter === 'crystal-ball') {
+    const chapter3 = isRecord(value.chapter3) ? value.chapter3 : {};
     save.chapter3 = {
-      videos: readVideos(value.chapter3.videos),
-      celebrationCompleted: value.chapter3.celebrationCompleted === true,
-      memorialMode: value.chapter3.memorialMode === true,
+      videos: restoreVideos(chapter3.videos, save, schema.videoIdsByItem ?? {}),
+      celebrationCompleted: chapter3.celebrationCompleted === true,
+      memorialMode: chapter3.memorialMode === true,
     };
+  } else {
+    for (const item of Object.values(save.items)) item.delivered = false;
   }
   if (nonnegative(value.updatedAt)) save.updatedAt = value.updatedAt;
   return { status: 'ready', save, migrated };
