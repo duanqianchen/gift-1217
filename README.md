@@ -27,6 +27,8 @@ npm run test:browser
 
 ## 工程文档
 
+- [Phase 6 独立受控交付环境](docs/CONTROLLED-DELIVERY.md)
+- [Phase 6 联调验收与上线授权项](docs/PHASE-6-REPORT.md)
 - [Phase 5 交付前验收](docs/PHASE-5-REPORT.md)
 - [八位朋友的素材接收模板与替换步骤](docs/PHASE-5-CONTENT-HANDOFF.md)
 - [私人素材与受控播放接入](docs/PRIVATE-MEDIA-HANDOFF.md)

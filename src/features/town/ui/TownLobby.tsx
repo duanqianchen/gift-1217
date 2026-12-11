@@ -79,7 +79,16 @@ export function TownLobby({
       </div>
       <footer className="town-lobby__footer">
         <span>电脑用方向键 / WASD 移动，E 互动。手机用摇杆和互动按钮。</span>
-        <a href="?view=diagnostics">设备诊断</a>
+        {import.meta.env.VITE_CONTROLLED_DIAGNOSTICS_URL ? (
+          <>
+            <a href={import.meta.env.VITE_CONTROLLED_DIAGNOSTICS_URL}>
+              公开设备诊断
+            </a>
+            <a href="/logout">退出登录</a>
+          </>
+        ) : (
+          <a href="?view=diagnostics">设备诊断</a>
+        )}
       </footer>
     </main>
   );
