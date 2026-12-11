@@ -15,6 +15,7 @@ import {
   type TownSave,
 } from '../../src/features/town/core';
 import type { TownBuilding } from '../../src/features/town/world/townMap';
+import { finishDeliveryJourney } from './helpers/delivery-journey';
 
 function fixture<T>(path: string): T {
   return JSON.parse(
@@ -260,9 +261,18 @@ async function capture(page: Page, name: string) {
 test('plays all eight quests from a fresh start, retries choices, resumes, and opens the chapter gate', async ({
   page,
 }) => {
-  test.setTimeout(360_000);
+  const fullJourney = process.env.GIFT_FULL_DELIVERY_JOURNEY === '1';
+  test.setTimeout(fullJourney ? 600_000 : 360_000);
   await page.goto('./');
   await expect(page.getByTestId('town-menu')).toBeVisible();
+  if (fullJourney) {
+    await expect(
+      page.getByRole('button', { name: '继续游戏', exact: true }),
+    ).toHaveCount(0);
+    expect(
+      await page.evaluate((key) => localStorage.getItem(key), TOWN_SAVE_KEY),
+    ).toBeNull();
+  }
   await capture(page, '01-menu');
   await enterGame(page);
   const stage = getStage(page);
@@ -430,6 +440,12 @@ test('plays all eight quests from a fresh start, retries choices, resumes, and o
   await page.reload();
   await page.getByRole('button', { name: '继续游戏', exact: true }).click();
   await expect(transition).toBeVisible();
+  if (fullJourney) {
+    const orderedItems = [...friends]
+      .sort((left, right) => left.id.localeCompare(right.id))
+      .map((friend) => catalog.items[friend.itemId]);
+    await finishDeliveryJourney(page, orderedItems);
+  }
 });
 
 test('a real touch joystick moves, releases on cancellation, and a second touch can open a door', async ({

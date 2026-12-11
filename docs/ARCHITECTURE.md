@@ -54,6 +54,8 @@ Phase 1 保留原有 Phaser 画布、触控、音频、媒体播放和存储探�
 
 章节视频目录位于 `src/features/crystal-ball/media/blessings.json`。公开演示的八个视频 ID 复用同一合成样片。正式私有条目写入 `{ "videoId": "...", "access": "private", "assetId": "..." }`。通过 `VITE_BLESSING_ACCESS_ENDPOINT` 指定 HTTPS 授权服务，播放器在点播或重试时携带浏览器会话向该端点 POST `{ assetId }`，服务端鉴权并返回 `{ url }`。该构建变量只承载公开可见的端点地址。正式身份流程、私有对象存储与签名服务待接入。
 
+八位朋友的未来材料使用 [接收模板](PHASE-5-CONTENT-HANDOFF.md)。正式构建的身份边界、请求/响应、对象存储和原件保管见 [受控素材接入](PRIVATE-MEDIA-HANDOFF.md)。
+
 ## 视觉与音视频质量基线
 
 - 水晶球核心互动由 Three.js 实时三维场景承载。遇到 WebGL2 初始化或上下文异常时，显示错误并提供重试。核心场景禁止以 2.5D、预渲染动画或静态图片替代。

@@ -1,0 +1,427 @@
+{
+  "version": 1,
+  "purpose": "example-only",
+  "sourceFiles": {
+    "friends": "src/features/town/content/friends.json",
+    "dialogues": "src/features/town/content/dialogues.json",
+    "quests": "src/features/town/content/quests.json",
+    "items": "src/features/town/content/items.json",
+    "scenes": "src/features/town/world/townMap.json",
+    "crystalBuildings": "src/features/crystal-ball/crystalBuildings.ts",
+    "blessings": "src/features/crystal-ball/media/blessings.json"
+  },
+  "friends": [
+    {
+      "friendId": "friend-01",
+      "binding": {
+        "townSceneId": "cafe",
+        "crystalBuildingId": "cafe",
+        "dialogueIds": {
+          "first": "friend-01-first",
+          "active": "friend-01-active",
+          "completed": "friend-01-completed",
+          "repeat": "friend-01-repeat"
+        },
+        "questId": "quest-cafe",
+        "questStepIds": ["welcome", "find-sleeve", "recognize", "warm-mug"],
+        "itemId": "item-memory-mug",
+        "videoId": "video-friend-01",
+        "publicPlaceholder": {
+          "portrait": "assets/town/portraits/friend-01.png",
+          "sprite": "placeholder:friend-01",
+          "videoPath": "quality-avc.mp4"
+        }
+      },
+      "photo": {
+        "originalRef": null,
+        "originalSha256": null,
+        "portraitRef": null,
+        "spriteRef": null,
+        "reviewRef": null,
+        "delivery": "pending"
+      },
+      "story": {
+        "displayName": null,
+        "draftRef": null,
+        "approvedScriptRef": null,
+        "questNotesRef": null,
+        "reviewRef": null,
+        "delivery": "pending"
+      },
+      "video": {
+        "originalRef": null,
+        "originalSha256": null,
+        "originalBytes": null,
+        "trackMetadataRef": null,
+        "assetId": null,
+        "reviewRef": null,
+        "compatibilityStatus": "pending"
+      }
+    },
+    {
+      "friendId": "friend-02",
+      "binding": {
+        "townSceneId": "library",
+        "crystalBuildingId": "library",
+        "dialogueIds": {
+          "first": "friend-02-first",
+          "active": "friend-02-active",
+          "completed": "friend-02-completed",
+          "repeat": "friend-02-repeat"
+        },
+        "questId": "quest-library",
+        "questStepIds": [
+          "quiet-pages",
+          "paper-riddle",
+          "read-catalogue",
+          "return-page"
+        ],
+        "itemId": "item-unsent-letter",
+        "videoId": "video-friend-02",
+        "publicPlaceholder": {
+          "portrait": "assets/town/portraits/friend-02.png",
+          "sprite": "placeholder:friend-02",
+          "videoPath": "quality-avc.mp4"
+        }
+      },
+      "photo": {
+        "originalRef": null,
+        "originalSha256": null,
+        "portraitRef": null,
+        "spriteRef": null,
+        "reviewRef": null,
+        "delivery": "pending"
+      },
+      "story": {
+        "displayName": null,
+        "draftRef": null,
+        "approvedScriptRef": null,
+        "questNotesRef": null,
+        "reviewRef": null,
+        "delivery": "pending"
+      },
+      "video": {
+        "originalRef": null,
+        "originalSha256": null,
+        "originalBytes": null,
+        "trackMetadataRef": null,
+        "assetId": null,
+        "reviewRef": null,
+        "compatibilityStatus": "pending"
+      }
+    },
+    {
+      "friendId": "friend-03",
+      "binding": {
+        "townSceneId": "gift-shop",
+        "crystalBuildingId": "gift-shop",
+        "dialogueIds": {
+          "first": "friend-03-first",
+          "active": "friend-03-active",
+          "completed": "friend-03-completed",
+          "repeat": "friend-03-repeat"
+        },
+        "questId": "quest-gift-shop",
+        "questStepIds": [
+          "ribbon-story",
+          "get-ribbon",
+          "wrap-box",
+          "pick-colour"
+        ],
+        "itemId": "item-golden-bell",
+        "videoId": "video-friend-03",
+        "publicPlaceholder": {
+          "portrait": "assets/town/portraits/friend-03.png",
+          "sprite": "placeholder:friend-03",
+          "videoPath": "quality-avc.mp4"
+        }
+      },
+      "photo": {
+        "originalRef": null,
+        "originalSha256": null,
+        "portraitRef": null,
+        "spriteRef": null,
+        "reviewRef": null,
+        "delivery": "pending"
+      },
+      "story": {
+        "displayName": null,
+        "draftRef": null,
+        "approvedScriptRef": null,
+        "questNotesRef": null,
+        "reviewRef": null,
+        "delivery": "pending"
+      },
+      "video": {
+        "originalRef": null,
+        "originalSha256": null,
+        "originalBytes": null,
+        "trackMetadataRef": null,
+        "assetId": null,
+        "reviewRef": null,
+        "compatibilityStatus": "pending"
+      }
+    },
+    {
+      "friendId": "friend-04",
+      "binding": {
+        "townSceneId": "bakery",
+        "crystalBuildingId": "bakery",
+        "dialogueIds": {
+          "first": "friend-04-first",
+          "active": "friend-04-active",
+          "completed": "friend-04-completed",
+          "repeat": "friend-04-repeat"
+        },
+        "questId": "quest-bakery",
+        "questStepIds": [
+          "bakery-story",
+          "remember-scent",
+          "pick-spice",
+          "cool-dough"
+        ],
+        "itemId": "item-ginger-friend",
+        "videoId": "video-friend-04",
+        "publicPlaceholder": {
+          "portrait": "assets/town/portraits/friend-04.png",
+          "sprite": "placeholder:friend-04",
+          "videoPath": "quality-avc.mp4"
+        }
+      },
+      "photo": {
+        "originalRef": null,
+        "originalSha256": null,
+        "portraitRef": null,
+        "spriteRef": null,
+        "reviewRef": null,
+        "delivery": "pending"
+      },
+      "story": {
+        "displayName": null,
+        "draftRef": null,
+        "approvedScriptRef": null,
+        "questNotesRef": null,
+        "reviewRef": null,
+        "delivery": "pending"
+      },
+      "video": {
+        "originalRef": null,
+        "originalSha256": null,
+        "originalBytes": null,
+        "trackMetadataRef": null,
+        "assetId": null,
+        "reviewRef": null,
+        "compatibilityStatus": "pending"
+      }
+    },
+    {
+      "friendId": "friend-05",
+      "binding": {
+        "townSceneId": "florist",
+        "crystalBuildingId": "flower-shop",
+        "dialogueIds": {
+          "first": "friend-05-first",
+          "active": "friend-05-active",
+          "completed": "friend-05-completed",
+          "repeat": "friend-05-repeat"
+        },
+        "questId": "quest-florist",
+        "questStepIds": [
+          "flowers-welcome",
+          "find-evergreen",
+          "identify-evergreen",
+          "wrap-bouquet"
+        ],
+        "itemId": "item-winter-bouquet",
+        "videoId": "video-friend-05",
+        "publicPlaceholder": {
+          "portrait": "assets/town/portraits/friend-05.png",
+          "sprite": "placeholder:friend-05",
+          "videoPath": "quality-avc.mp4"
+        }
+      },
+      "photo": {
+        "originalRef": null,
+        "originalSha256": null,
+        "portraitRef": null,
+        "spriteRef": null,
+        "reviewRef": null,
+        "delivery": "pending"
+      },
+      "story": {
+        "displayName": null,
+        "draftRef": null,
+        "approvedScriptRef": null,
+        "questNotesRef": null,
+        "reviewRef": null,
+        "delivery": "pending"
+      },
+      "video": {
+        "originalRef": null,
+        "originalSha256": null,
+        "originalBytes": null,
+        "trackMetadataRef": null,
+        "assetId": null,
+        "reviewRef": null,
+        "compatibilityStatus": "pending"
+      }
+    },
+    {
+      "friendId": "friend-06",
+      "binding": {
+        "townSceneId": "post-office",
+        "crystalBuildingId": "post-office",
+        "dialogueIds": {
+          "first": "friend-06-first",
+          "active": "friend-06-active",
+          "completed": "friend-06-completed",
+          "repeat": "friend-06-repeat"
+        },
+        "questId": "quest-post-office",
+        "questStepIds": [
+          "post-story",
+          "get-stamp",
+          "sort-postcard",
+          "sign-off"
+        ],
+        "itemId": "item-mystery-postcard",
+        "videoId": "video-friend-06",
+        "publicPlaceholder": {
+          "portrait": "assets/town/portraits/friend-06.png",
+          "sprite": "placeholder:friend-06",
+          "videoPath": "quality-avc.mp4"
+        }
+      },
+      "photo": {
+        "originalRef": null,
+        "originalSha256": null,
+        "portraitRef": null,
+        "spriteRef": null,
+        "reviewRef": null,
+        "delivery": "pending"
+      },
+      "story": {
+        "displayName": null,
+        "draftRef": null,
+        "approvedScriptRef": null,
+        "questNotesRef": null,
+        "reviewRef": null,
+        "delivery": "pending"
+      },
+      "video": {
+        "originalRef": null,
+        "originalSha256": null,
+        "originalBytes": null,
+        "trackMetadataRef": null,
+        "assetId": null,
+        "reviewRef": null,
+        "compatibilityStatus": "pending"
+      }
+    },
+    {
+      "friendId": "friend-07",
+      "binding": {
+        "townSceneId": "music-room",
+        "crystalBuildingId": "music-house",
+        "dialogueIds": {
+          "first": "friend-07-first",
+          "active": "friend-07-active",
+          "completed": "friend-07-completed",
+          "repeat": "friend-07-repeat"
+        },
+        "questId": "quest-music-room",
+        "questStepIds": [
+          "hear-melody",
+          "melody-order",
+          "recover-score",
+          "ready-to-play",
+          "rehearsal"
+        ],
+        "itemId": "item-music-box",
+        "videoId": "video-friend-07",
+        "publicPlaceholder": {
+          "portrait": "assets/town/portraits/friend-07.png",
+          "sprite": "placeholder:friend-07",
+          "videoPath": "quality-avc.mp4"
+        }
+      },
+      "photo": {
+        "originalRef": null,
+        "originalSha256": null,
+        "portraitRef": null,
+        "spriteRef": null,
+        "reviewRef": null,
+        "delivery": "pending"
+      },
+      "story": {
+        "displayName": null,
+        "draftRef": null,
+        "approvedScriptRef": null,
+        "questNotesRef": null,
+        "reviewRef": null,
+        "delivery": "pending"
+      },
+      "video": {
+        "originalRef": null,
+        "originalSha256": null,
+        "originalBytes": null,
+        "trackMetadataRef": null,
+        "assetId": null,
+        "reviewRef": null,
+        "compatibilityStatus": "pending"
+      }
+    },
+    {
+      "friendId": "friend-08",
+      "binding": {
+        "townSceneId": "ice-cabin",
+        "crystalBuildingId": "ice-lake-cabin",
+        "dialogueIds": {
+          "first": "friend-08-first",
+          "active": "friend-08-active",
+          "completed": "friend-08-completed",
+          "repeat": "friend-08-repeat"
+        },
+        "questId": "quest-ice-cabin",
+        "questStepIds": [
+          "lake-story",
+          "look-at-lake",
+          "name-the-light",
+          "gather-shine"
+        ],
+        "itemId": "item-winter-night-star",
+        "videoId": "video-friend-08",
+        "publicPlaceholder": {
+          "portrait": "assets/town/portraits/friend-08.png",
+          "sprite": "placeholder:friend-08",
+          "videoPath": "quality-avc.mp4"
+        }
+      },
+      "photo": {
+        "originalRef": null,
+        "originalSha256": null,
+        "portraitRef": null,
+        "spriteRef": null,
+        "reviewRef": null,
+        "delivery": "pending"
+      },
+      "story": {
+        "displayName": null,
+        "draftRef": null,
+        "approvedScriptRef": null,
+        "questNotesRef": null,
+        "reviewRef": null,
+        "delivery": "pending"
+      },
+      "video": {
+        "originalRef": null,
+        "originalSha256": null,
+        "originalBytes": null,
+        "trackMetadataRef": null,
+        "assetId": null,
+        "reviewRef": null,
+        "compatibilityStatus": "pending"
+      }
+    }
+  ]
+}

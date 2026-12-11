@@ -45,6 +45,21 @@ GIFT_TEST_URL=https://duanqianchen.github.io/gift-1217/ npm run test:browser
 
 覆盖 WebGL2 绘制、镜头与建筑交互、上下文释放与复建、延迟下载、HTTP Range、高码率播放、续播与失败重试。单指旋转和双指捏合使用 Chromium 的触摸事件注入。资源计数用于观察生命周期变化。持续帧率、GPU 内存与硬件解码留待对应设备实测。
 
+### 从新游戏到纪念相册
+
+设置 `GIFT_FULL_DELIVERY_JOURNEY=1` 运行完整交付验收。测试从新游戏开始，实际完成八条小镇支线、八次道具交付、八段原生样片播放、庆典保存和纪念模式回访。可对已部署的公开占位版执行。用例使用占位任务和 8 秒样片的数据作为断言，正式素材须按实际原件参数复验。
+
+```sh
+GIFT_TEST_URL=https://duanqianchen.github.io/gift-1217/ \
+  GIFT_FULL_DELIVERY_JOURNEY=1 GIFT_USE_SYSTEM_CHROME=1 \
+  npm run test:browser -- tests/browser/town.e2e.ts \
+  --grep 'plays all eight quests from a fresh start' --project chromium-mobile --workers 1
+```
+
+WebKit 复跑时改用 `--project webkit-mobile`。如需保留公开占位版运行截图，可设置 `GIFT_TOWN_SCREENSHOTS` 指向临时目录。正式受控站点的截图和 trace 留在受控工作区。
+
+[Phase 5 微信真机交付清单](WECHAT-RELEASE-CHECKLIST.md)
+
 ## 微信真机测试
 
 **待人工执行。** 分别在 iOS 微信和 Android 微信的聊天里打开 [Phase 1 设备诊断](https://duanqianchen.github.io/gift-1217/?view=diagnostics) 或 [Phase 2 小镇游戏](https://duanqianchen.github.io/gift-1217/)。填写手机型号、系统版本、微信版本、网络（Wi-Fi 或蜂窝）、日期和失败截图。Android 可同时记录 WebView 内核版本（若可获取）。

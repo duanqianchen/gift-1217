@@ -27,6 +27,10 @@ npm run test:browser
 
 ## 工程文档
 
+- [Phase 5 交付前验收](docs/PHASE-5-REPORT.md)
+- [八位朋友的素材接收模板与替换步骤](docs/PHASE-5-CONTENT-HANDOFF.md)
+- [私人素材与受控播放接入](docs/PRIVATE-MEDIA-HANDOFF.md)
+- [iOS 与 Android 微信真机交付清单](docs/WECHAT-RELEASE-CHECKLIST.md)
 - [Phase 4 验收报告](docs/PHASE-4-REPORT.md)
 - [Phase 3 验收报告](docs/PHASE-3-REPORT.md)
 - [Phase 2 验收报告](docs/PHASE-2-REPORT.md)
