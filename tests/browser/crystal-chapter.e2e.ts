@@ -256,115 +256,124 @@ test('delivers eight gifts independently, reopens progress and resolves a single
   );
 });
 
-test('orbits with drag and auto camera, handles two-finger zoom and recovers a lost context', async ({
-  page,
-  browserName,
-}) => {
-  test.skip(
-    browserName !== 'chromium',
-    'CDP touch injection is Chromium-specific.',
-  );
-  await seedTownSave(page);
-  const viewport = await continueChapter(page);
-  const canvas = viewport.locator('canvas');
-  const angle = () => viewport.getAttribute('data-rotation').then(Number);
-  const zoom = () => viewport.getAttribute('data-zoom').then(Number);
-  const frameCount = () => viewport.getAttribute('data-frames').then(Number);
-  const center = await canvas.boundingBox();
-  if (!center) throw new Error('Expected the 3D canvas to be visible');
-  const x = Math.round(center.x + center.width * 0.5);
-  const y = Math.round(center.y + center.height * 0.48);
-  const startAngle = await angle();
-  await page.mouse.move(x - 50, y);
-  await page.mouse.down();
-  await page.mouse.move(x + 60, y, { steps: 8 });
-  await page.mouse.up();
-  await expect
-    .poll(async () => Math.abs((await angle()) - startAngle))
-    .toBeGreaterThan(0.2);
-  const auto = page.getByRole('button', { name: '自动运镜' });
-  await auto.click();
-  await expect(auto).toHaveAttribute('aria-pressed', 'true');
-  const autoAngle = await angle();
-  await expect
-    .poll(async () => Math.abs((await angle()) - autoAngle))
-    .toBeGreaterThan(0.08);
-  await auto.click();
-  await expect(auto).toHaveAttribute('aria-pressed', 'false');
+test.describe('camera input in a software WebGL browser', () => {
+  // Use a CSS-pixel framebuffer for this input case so software-renderer throughput
+  // cannot dominate gesture timing. The chapter and playthrough tests use native DPR.
+  test.use({ deviceScaleFactor: 1 });
 
-  // Sample each step to unwrap the azimuth across the -π/π boundary.
-  const turn = page.getByRole('button', { name: '旋转水晶球', exact: true });
-  let previousAngle = await angle();
-  let totalTurn = 0;
-  for (let step = 0; step < 12 && Math.abs(totalTurn) < 2 * Math.PI; step++) {
-    await turn.click();
-    await expect
-      .poll(async () => Math.abs((await angle()) - previousAngle))
-      .toBeGreaterThan(0.3);
-    const nextAngle = await angle();
-    totalTurn += Math.atan2(
-      Math.sin(nextAngle - previousAngle),
-      Math.cos(nextAngle - previousAngle),
+  test('orbits with drag and auto camera, handles two-finger zoom and recovers a lost context', async ({
+    page,
+    browserName,
+  }) => {
+    test.skip(
+      browserName !== 'chromium',
+      'CDP touch injection is Chromium-specific.',
     );
-    previousAngle = nextAngle;
-  }
-  expect(Math.abs(totalTurn)).toBeGreaterThan(2 * Math.PI);
+    await seedTownSave(page);
+    const viewport = await continueChapter(page);
+    const canvas = viewport.locator('canvas');
+    const angle = () => viewport.getAttribute('data-rotation').then(Number);
+    const zoom = () => viewport.getAttribute('data-zoom').then(Number);
+    const frameCount = () => viewport.getAttribute('data-frames').then(Number);
+    const center = await canvas.boundingBox();
+    if (!center) throw new Error('Expected the 3D canvas to be visible');
+    const x = Math.round(center.x + center.width * 0.5);
+    const y = Math.round(center.y + center.height * 0.48);
+    const startAngle = await angle();
+    await page.mouse.move(x - 50, y);
+    await page.mouse.down();
+    await page.mouse.move(x + 60, y, { steps: 8 });
+    await page.mouse.up();
+    await expect
+      .poll(async () => Math.abs((await angle()) - startAngle))
+      .toBeGreaterThan(0.2);
+    const auto = page.getByRole('button', { name: '自动运镜' });
+    await auto.click();
+    await expect(auto).toHaveAttribute('aria-pressed', 'true');
+    const autoAngle = await angle();
+    await expect
+      .poll(async () => Math.abs((await angle()) - autoAngle))
+      .toBeGreaterThan(0.08);
+    await auto.click();
+    await expect(auto).toHaveAttribute('aria-pressed', 'false');
 
-  await canvas.scrollIntoViewIfNeeded();
-  const bounds = await canvas.boundingBox();
-  if (!bounds) throw new Error('Expected to pinch the visible canvas');
-  const touchX = Math.round(bounds.x + bounds.width / 2);
-  const touchY = Math.round(bounds.y + bounds.height / 2);
-  const initialZoom = await zoom();
-  const cdp = await page.context().newCDPSession(page);
-  const points = (distance: number) => [
-    { x: touchX - distance, y: touchY, id: 1 },
-    { x: touchX + distance, y: touchY, id: 2 },
-  ];
-  await cdp.send('Input.dispatchTouchEvent', {
-    type: 'touchStart',
-    touchPoints: points(25),
-  });
-  for (const spread of [35, 47, 60, 77]) {
+    // Sample each step to unwrap the azimuth across the -π/π boundary.
+    const turn = page.getByRole('button', { name: '旋转水晶球', exact: true });
+    let previousAngle = await angle();
+    let totalTurn = 0;
+    for (let step = 0; step < 14 && totalTurn < 2 * Math.PI; step++) {
+      await turn.click();
+      const leftwardTurn = async () => {
+        const difference = previousAngle - (await angle());
+        return Math.atan2(Math.sin(difference), Math.cos(difference));
+      };
+      await expect.poll(leftwardTurn).toBeGreaterThan(0.49);
+      totalTurn += await leftwardTurn();
+      previousAngle = await angle();
+    }
+    expect(totalTurn).toBeGreaterThan(2 * Math.PI);
+
+    await canvas.scrollIntoViewIfNeeded();
+    const bounds = await canvas.boundingBox();
+    if (!bounds) throw new Error('Expected to pinch the visible canvas');
+    const touchX = Math.round(bounds.x + bounds.width / 2);
+    const touchY = Math.round(bounds.y + bounds.height / 2);
+    const initialZoom = await zoom();
+    const cdp = await page.context().newCDPSession(page);
+    const points = (distance: number) => [
+      { x: touchX - distance, y: touchY, id: 1 },
+      { x: touchX + distance, y: touchY, id: 2 },
+    ];
     await cdp.send('Input.dispatchTouchEvent', {
-      type: 'touchMove',
-      touchPoints: points(spread),
+      type: 'touchStart',
+      touchPoints: points(25),
     });
-  }
-  await cdp.send('Input.dispatchTouchEvent', {
-    type: 'touchEnd',
-    touchPoints: [],
-  });
-  await expect.poll(zoom).toBeLessThan(initialZoom - 0.2);
-  await cdp.detach();
+    for (const spread of [35, 47, 60, 77]) {
+      await cdp.send('Input.dispatchTouchEvent', {
+        type: 'touchMove',
+        touchPoints: points(spread),
+      });
+    }
+    await cdp.send('Input.dispatchTouchEvent', {
+      type: 'touchEnd',
+      touchPoints: [],
+    });
+    await expect.poll(zoom).toBeLessThan(initialZoom - 0.2);
+    await cdp.detach();
 
-  await page.setViewportSize({ width: 740, height: 360 });
-  await expect.poll(frameCount).toBeGreaterThan(5);
-  const resolution = await canvas.evaluate((element: HTMLCanvasElement) => ({
-    pixels: element.width,
-    width: element.clientWidth,
-    height: element.clientHeight,
-  }));
-  expect(resolution.pixels).toBeGreaterThanOrEqual(resolution.width);
-  expect(resolution.height).toBeLessThan(300);
-  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(
-    740,
-  );
-  await canvas.evaluate((element: HTMLCanvasElement) => {
-    element
-      .getContext('webgl2')
-      ?.getExtension('WEBGL_lose_context')
-      ?.loseContext();
+    const framesBeforeResize = await frameCount();
+    await page.setViewportSize({ width: 740, height: 360 });
+    await canvas.scrollIntoViewIfNeeded();
+    await expect.poll(frameCount).toBeGreaterThan(framesBeforeResize);
+    await expect
+      .poll(() =>
+        canvas.evaluate(
+          (element: HTMLCanvasElement) =>
+            element.width === element.clientWidth &&
+            element.height === element.clientHeight &&
+            element.clientHeight < 300,
+        ),
+      )
+      .toBe(true);
+    expect(
+      await page.evaluate(() => document.documentElement.scrollWidth),
+    ).toBe(740);
+    await canvas.evaluate((element: HTMLCanvasElement) => {
+      element
+        .getContext('webgl2')
+        ?.getExtension('WEBGL_lose_context')
+        ?.loseContext();
+    });
+    await expect(viewport).toHaveAttribute('data-state', 'context-lost');
+    await page.getByRole('button', { name: '重新打开水晶球' }).click();
+    await expect(viewport).toHaveAttribute('data-state', 'ready', {
+      timeout: 30_000,
+    });
+    await expect(canvas).toHaveCount(1);
+    await page.getByRole('button', { name: '返回主菜单' }).click();
+    await expect(page.getByTestId('town-menu')).toBeVisible();
+    await expect(canvas).toHaveCount(0);
+    await continueChapter(page);
+    await expect(canvas).toHaveCount(1);
   });
-  await expect(viewport).toHaveAttribute('data-state', 'context-lost');
-  await page.getByRole('button', { name: '重新打开水晶球' }).click();
-  await expect(viewport).toHaveAttribute('data-state', 'ready', {
-    timeout: 30_000,
-  });
-  await expect(canvas).toHaveCount(1);
-  await page.getByRole('button', { name: '返回主菜单' }).click();
-  await expect(page.getByTestId('town-menu')).toBeVisible();
-  await expect(canvas).toHaveCount(0);
-  await continueChapter(page);
-  await expect(canvas).toHaveCount(1);
 });

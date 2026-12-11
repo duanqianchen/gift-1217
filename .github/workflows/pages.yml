@@ -32,10 +32,6 @@ jobs:
           cache: npm
       - run: npm ci
       - run: npm run check
-      - name: Test town, crystal chapter, and device diagnostics in Chrome
-        run: npm run test:browser -- --project chromium-mobile --workers 1
-        env:
-          GIFT_USE_SYSTEM_CHROME: '1'
       - name: Read Pages configuration
         if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
         id: pages
@@ -50,10 +46,43 @@ jobs:
         with:
           path: dist
 
+  browser:
+    name: Chrome tests (${{ matrix.group }})
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - group: Town
+            specs: tests/browser/town.e2e.ts tests/browser/town-route.e2e.ts
+          - group: Crystal and diagnostics
+            specs: tests/browser/crystal-chapter.e2e.ts tests/browser/quality.e2e.ts
+    steps:
+      - name: Check out source
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Set up Node.js
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - run: npm ci
+      - name: Run selected browser suite
+        shell: bash
+        run: |
+          read -r -a selected_specs <<< "$GIFT_BROWSER_SPECS"
+          npm run test:browser -- "${selected_specs[@]}" --project chromium-mobile --workers 1
+        env:
+          GIFT_USE_SYSTEM_CHROME: '1'
+          GIFT_BROWSER_SPECS: ${{ matrix.specs }}
+
   deploy:
     name: Deploy to GitHub Pages
     if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
-    needs: build
+    needs: [build, browser]
     runs-on: ubuntu-latest
     permissions:
       pages: write
