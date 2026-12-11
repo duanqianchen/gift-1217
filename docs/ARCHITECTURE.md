@@ -1,6 +1,6 @@
 # 工程架构
 
-React 承载页面和交互状态，Vite 构建同源静态站。根路径进入 Phase 2 小镇，`?view=diagnostics` 进入 Phase 1 设备诊断，原有的 3D、媒体和浏览器检查锚点继续有效。首次进入小镇后才加载 Phaser 世界。
+React 承载页面和交互状态，Vite 构建同源静态站。根路径进入游戏，`?view=diagnostics` 进入 Phase 1 设备诊断，原有的 3D、媒体和浏览器检查锚点继续有效。首次进入小镇后才加载 Phaser 世界。
 
 | 路径                                                        | 职责                                                         |
 | ----------------------------------------------------------- | ------------------------------------------------------------ |
@@ -11,7 +11,7 @@ React 承载页面和交互状态，Vite 构建同源静态站。根路径进入
 | `src/features/town/ui/`                                     | 主菜单、键盘与触屏桥接、对话、地图、手册、背包和设置         |
 | `public/assets/town/`                                       | 可公开的原创 2D 道具图标与人物头像，占位或获准公开的替换素材 |
 | `src/features/game-2d/`、`src/config/`                      | Phase 1 画布探针、原有浏览器诊断配置及主菜单复用的冬夜绘图   |
-| `src/features/crystal-ball/`、`src/features/media-quality/` | Phase 1 实时 WebGL2 与高码率播放专项                         |
+| `src/features/crystal-ball/`、`src/features/media-quality/` | 实时 3D 水晶球、受控视频播放器和设备诊断                     |
 | `src/features/diagnostics/`、`public/assets/demo/`          | 原有音频、内联视频与存储检查，合成测试媒体                   |
 | `src/assets/media.ts`、`src/features/celebration/`          | 受控媒体 URL 解析边界与庆典模块预留                          |
 | `tests/`、`src/**/*.test.ts`                                | Vitest 逻辑、存档和配置校验，Playwright 实际浏览器流程       |
@@ -28,9 +28,11 @@ React 承载页面和交互状态，Vite 构建同源静态站。根路径进入
 
 自动存档使用 LocalStorage 键 `gift-1217:town-save`，当前为 v2。位置、已完成步骤、奖励和门锁等在关键动作中保存，移动位置写入有节流。读取时校验数据并迁移兼容的 v1 结构，位置不合法时回到小镇出生点，已有进度按当前支线的连续有效步骤恢复。存储不可用时仍可进行本次会话。
 
-只有当八件道具均已获得且密码验证正确时，存档才切换到 `crystal-ball` 章节。2D 界面在保存结果后向 `window` 发送 `gift1217:chapter-change` 事件，数据结构为 `{ chapter: "crystal-ball", itemIds: [...] }`。第三阶段可以用此事件衔接新场景，重新载入时依据已保存的 `chapter` 恢复。当前章末画面只记录 2D 通关状态。
+只有当八件道具均已获得且密码验证正确时，存档才切换到 `crystal-ball` 章节。2D 界面在保存结果后向 `window` 发送 `gift1217:chapter-change` 事件，数据结构为 `{ chapter: "crystal-ball", itemIds: [...] }`。React 依据 `chapter` 懒加载第三章，同时卸载 Phaser。重新载入时从继续游戏回到已保存章节。
 
-存档提前保留逐件交付、按视频 ID 记录的解锁和观看、庆典完成、纪念模式字段。2D 章节只获得和展示道具，交付状态保持初始值。
+3D 场景以位置和建筑 ID 管理窗光。礼物完成定向飞行动画后，状态机在同一条存档记录中写入该道具的 `delivered` 及对应视频的解锁状态。加载旧 v2 存档时，只有合法通过门禁的已交付道具能解锁视频，缺少续播时间时从 0 秒开始。勾选完成与进度记录分别由媒体的实际播放事件更新。庆典与纪念模式字段保留供下一阶段。
+
+水晶球采用 Three.js 的透射玻璃、PBR 材质、场景灯光、可调相机及粒子。玩家可通过屏幕拖动、双指、滚轮、键盘可达的按钮和自动运镜控制视角，也能点击 3D 建筑或从建筑清单选中。窗口当前状态以存档为准。图形循环在场景不可见、页面进入后台或祝福视频打开时暂停。离开章节释放 WebGL 资源、事件和画布，上下文丢失后可重建。
 
 ## Phase 1 诊断
 
@@ -42,7 +44,7 @@ Phase 1 保留原有 Phaser 画布、触控、音频、媒体播放和存储探�
 
 正式素材可存入独立的私有对象存储，通过受控服务鉴权、按素材授权，再返回短期签名 URL。已有静态站可继续承载公开工程，播放器仅在需要时向受控服务获取地址。服务端访问凭证应保留在服务端。正式接入时需验证身份流程、授权失效、缓存策略、跨域和视频 Range 请求。直接打开的临时下载链接在有效期内可能被转发，服务端需据此设定策略。
 
-私人素材接口的校验与拒绝路径已覆盖。独立存储、身份系统和签名服务待接入。
+章节视频目录位于 `src/features/crystal-ball/media/blessings.json`。公开演示的八个视频 ID 复用同一合成样片。正式私有条目写入 `{ "videoId": "...", "access": "private", "assetId": "..." }`。通过 `VITE_BLESSING_ACCESS_ENDPOINT` 指定 HTTPS 授权服务，播放器在点播或重试时携带浏览器会话向该端点 POST `{ assetId }`，服务端鉴权并返回 `{ url }`。该构建变量只承载公开可见的端点地址。正式身份流程、私有对象存储与签名服务待接入。
 
 ## 视觉与音视频质量基线
 
@@ -60,3 +62,5 @@ Phase 1 保留原有 Phaser 画布、触控、音频、媒体播放和存储探�
 
 - [Three.js WebGLRenderer 文档](https://threejs.org/docs/pages/WebGLRenderer)
 - [MDN 视频编码指南](https://developer.mozilla.org/en-US/docs/Web/Media/Guides/Formats/Video_codecs)
+
+- [MDN HTTP Range 请求](https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/Range_requests)
