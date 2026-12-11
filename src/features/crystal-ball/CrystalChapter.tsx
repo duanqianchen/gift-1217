@@ -13,6 +13,8 @@ interface CrystalChapterProps {
   videoIdsByItem: CrystalVideoRoutes;
   onChange: (change: (current: TownSave) => TownSave) => void;
   onExit: () => void;
+  onBlessingClose: () => void;
+  onReturnMemorial?: () => void;
   onArrival: () => void;
   storageFailed: boolean;
 }
@@ -36,6 +38,8 @@ export default function CrystalChapter({
   videoIdsByItem,
   onChange,
   onExit,
+  onBlessingClose,
+  onReturnMemorial,
   onArrival,
   storageFailed,
 }: CrystalChapterProps) {
@@ -57,6 +61,9 @@ export default function CrystalChapter({
   const reducedMotion = save.settings.reducedMotion;
   const lit = crystalStops.filter(
     ({ item }) => save.items[item.id]?.delivered,
+  ).length;
+  const watched = crystalStops.filter(
+    ({ item }) => save.chapter3.videos[item.videoId]?.watched,
   ).length;
   const delivered = save.items[selected.item.id]?.delivered;
   const video = save.chapter3.videos[selected.item.videoId];
@@ -190,9 +197,9 @@ export default function CrystalChapter({
           <button
             className="crystal-chapter__button"
             type="button"
-            onClick={onExit}
+            onClick={onReturnMemorial ?? onExit}
           >
-            返回主菜单
+            {onReturnMemorial ? '返回纪念模式' : '返回主菜单'}
           </button>
         </header>
         <div className="crystal-chapter__layout">
@@ -369,7 +376,17 @@ export default function CrystalChapter({
                 className="crystal-chapter__completion"
                 data-testid="crystal-completion"
               >
-                八扇窗都亮了。你可以随时回来看朋友们的祝福。
+                {onReturnMemorial ? (
+                  '八扇窗都亮了。每扇窗仍留着一段祝福。'
+                ) : (
+                  <>
+                    已看完{' '}
+                    <strong data-testid="crystal-watched-count">
+                      {watched} / {crystalStops.length}
+                    </strong>{' '}
+                    段祝福。全部看完后，生日庆典会开启。
+                  </>
+                )}
               </p>
             )}
           </section>
@@ -404,7 +421,10 @@ export default function CrystalChapter({
               ),
             )
           }
-          onClose={() => setPlaying(null)}
+          onClose={() => {
+            setPlaying(null);
+            onBlessingClose();
+          }}
         />
       )}
     </main>

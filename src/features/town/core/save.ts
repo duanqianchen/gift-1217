@@ -1,4 +1,4 @@
-import type { CrystalVideoRoutes } from './crystalProgress';
+import { finishCelebration, type CrystalVideoRoutes } from './crystalProgress';
 import { giftHouseReady } from './progress';
 import type {
   QuestDefinition,
@@ -188,17 +188,21 @@ function restoreSave(value: unknown, schema: TownSaveSchema): TownSaveRead {
     if (typeof value.settings.reducedMotion === 'boolean')
       save.settings.reducedMotion = value.settings.reducedMotion;
   }
+  if (nonnegative(value.updatedAt)) save.updatedAt = value.updatedAt;
   if (save.chapter === 'crystal-ball') {
     const chapter3 = isRecord(value.chapter3) ? value.chapter3 : {};
-    save.chapter3 = {
-      videos: restoreVideos(chapter3.videos, save, schema.videoIdsByItem ?? {}),
-      celebrationCompleted: chapter3.celebrationCompleted === true,
-      memorialMode: chapter3.memorialMode === true,
-    };
+    const routes = schema.videoIdsByItem ?? {};
+    save.chapter3.videos = restoreVideos(chapter3.videos, save, routes);
+    if (chapter3.celebrationCompleted === true) {
+      return {
+        status: 'ready',
+        save: finishCelebration(save, routes),
+        migrated,
+      };
+    }
   } else {
     for (const item of Object.values(save.items)) item.delivered = false;
   }
-  if (nonnegative(value.updatedAt)) save.updatedAt = value.updatedAt;
   return { status: 'ready', save, migrated };
 }
 

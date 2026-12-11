@@ -1,0 +1,358 @@
+.memorial-archive {
+  --album-ink: #f5e9d0;
+  --album-dim: #abbecc;
+  --album-gold: #e9b976;
+  --album-rule: #aa855b62;
+  min-height: 100vh;
+  min-height: 100dvh;
+  padding: max(16px, env(safe-area-inset-top))
+    max(16px, env(safe-area-inset-right)) max(42px, env(safe-area-inset-bottom))
+    max(16px, env(safe-area-inset-left));
+  color: var(--album-ink);
+  background:
+    radial-gradient(ellipse at 85% 0%, #182948, transparent 60%),
+    linear-gradient(154deg, #101d31, #080f20 44%, #0d182a);
+}
+
+.memorial-archive__inner {
+  width: min(100%, 1080px);
+  margin-inline: auto;
+}
+
+.memorial-archive__header {
+  min-height: 46px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 15px;
+}
+
+.memorial-archive__header > span {
+  font-size: 0.79rem;
+  font-weight: 660;
+  letter-spacing: 0.1em;
+  color: var(--album-gold);
+}
+
+.memorial-archive__back,
+.memorial-archive__return {
+  min-height: 44px;
+  padding: 7px 13px;
+  border: 1px solid var(--album-rule);
+  border-radius: 7px;
+  cursor: pointer;
+  color: var(--album-ink);
+  font: inherit;
+  font-size: 0.83rem;
+  font-weight: 650;
+  background: #142039;
+}
+
+.memorial-archive__hero {
+  position: relative;
+  isolation: isolate;
+  min-height: 205px;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  border: 1px solid var(--album-rule);
+  border-radius: 12px;
+  padding: clamp(18px, 3.9vw, 46px);
+  background:
+    radial-gradient(ellipse at 83% 48%, #40345180, transparent 57%),
+    linear-gradient(128deg, #192a42, #111c30 58%, #19253c);
+  box-shadow:
+    inset 0 0 0 4px #0e1a2c85,
+    0 15px 34px #050b164a;
+}
+
+.memorial-archive__hero::before {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  inset: 7px;
+  border: 1px solid #aa855b2d;
+  border-radius: 6px;
+  pointer-events: none;
+}
+
+.memorial-archive__hero-copy {
+  position: relative;
+  z-index: 1;
+  max-width: 30rem;
+}
+
+.memorial-archive__hero h1 {
+  margin: 0;
+  font-family: var(--serif);
+  font-size: clamp(1.72rem, 7vw, 3.8rem);
+  line-height: 1.14;
+  text-wrap: balance;
+}
+
+.memorial-archive__hero p {
+  margin: 13px 0 21px;
+  color: var(--album-dim);
+  font-size: clamp(0.84rem, 2vw, 1rem);
+  line-height: 1.6;
+}
+
+.memorial-archive__return {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  background: linear-gradient(134deg, #ffdb9e, #dca560);
+  border-color: #e7b675;
+  color: #202438;
+}
+
+.memorial-archive__back:hover {
+  border-color: var(--album-gold);
+}
+
+.memorial-archive__return:hover {
+  background: #ffe0a7;
+}
+
+.memorial-archive__seal {
+  position: absolute;
+  z-index: -1;
+  inset: 50% -43px auto auto;
+  width: clamp(178px, 42vw, 340px);
+  aspect-ratio: 1;
+  translate: 0 -50%;
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  border: 1px solid #ddad714d;
+  border-radius: 50%;
+  opacity: 0.27;
+  color: var(--album-gold);
+  background:
+    radial-gradient(circle at 20% 37%, #ffe3ac 0 1px, transparent 2px),
+    radial-gradient(circle at 29% 19%, #e7b977 0 1px, transparent 2px),
+    radial-gradient(circle at 78% 36%, #ffe3ac 0 1.3px, transparent 2.2px),
+    radial-gradient(circle at 82% 66%, #e7b977 0 1px, transparent 2px),
+    radial-gradient(circle at 19% 71%, #e7b977 0 1.1px, transparent 2.1px),
+    repeating-conic-gradient(
+      from -5deg,
+      #d2a66e0c 0deg 1deg,
+      transparent 1deg 15deg
+    ),
+    radial-gradient(
+      circle,
+      #374052 0 39%,
+      #eac28055 39.3% 39.8%,
+      #1125397f 40% 58%,
+      transparent 59%
+    );
+}
+
+.memorial-archive__seal::before,
+.memorial-archive__seal::after {
+  content: '';
+  position: absolute;
+  inset: 6%;
+  border: 1px dashed #dda77768;
+  border-radius: 50%;
+}
+
+.memorial-archive__seal::after {
+  inset: 14%;
+  border-style: solid;
+}
+
+.memorial-archive__seal-mark {
+  font-family: var(--serif);
+  font-size: clamp(1.5rem, 6vw, 3.65rem);
+  letter-spacing: 0.13em;
+  line-height: 1.03;
+  margin-left: 0.13em;
+}
+
+.memorial-archive__seal-star {
+  font-size: clamp(0.78rem, 3vw, 1.5rem);
+  line-height: 1.2;
+}
+
+.memorial-archive__status {
+  margin: 14px 0 0;
+  padding: 10px 12px;
+  color: var(--album-gold);
+  background: #6739173d;
+  border: 1px solid var(--album-rule);
+  border-radius: 7px;
+  font-size: 0.85rem;
+}
+
+.memorial-archive__blessings {
+  margin-top: clamp(24px, 4vw, 42px);
+}
+
+.memorial-archive__blessings h2 {
+  margin: 0 0 13px;
+  font-family: var(--serif);
+  font-size: clamp(1.18rem, 4vw, 1.65rem);
+}
+
+.memorial-archive__cards {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 9px;
+  padding: 0;
+  margin: 0;
+  list-style: none;
+}
+
+.memorial-archive__card {
+  --card-glow: #395373;
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  text-align: left;
+  width: 100%;
+  height: 100%;
+  min-height: 147px;
+  padding: 12px 11px 10px;
+  gap: 6px;
+  color: var(--album-ink);
+  font: inherit;
+  cursor: pointer;
+  border: 1px solid var(--album-rule);
+  border-radius: 8px;
+  background:
+    radial-gradient(ellipse at 0 0, var(--card-glow), transparent 69%), #131f33;
+  box-shadow: 0 6px 14px #040b1439;
+}
+
+.memorial-archive__card[data-venue='cafe'],
+.memorial-archive__card[data-venue='bakery'] {
+  --card-glow: #583a38;
+}
+
+.memorial-archive__card[data-venue='gift-shop'],
+.memorial-archive__card[data-venue='music-house'] {
+  --card-glow: #453c63;
+}
+
+.memorial-archive__card[data-venue='flower-shop'],
+.memorial-archive__card[data-venue='post-office'] {
+  --card-glow: #32504c;
+}
+
+.memorial-archive__card:not(:disabled):hover {
+  border-color: var(--album-gold);
+}
+
+.memorial-archive__card:disabled {
+  cursor: not-allowed;
+  opacity: 0.7;
+}
+
+.memorial-archive__portrait {
+  position: relative;
+  inline-size: 43px;
+  block-size: 43px;
+  overflow: hidden;
+  display: grid;
+  place-items: center;
+  border: 1px solid #e2a96b70;
+  border-radius: 50%;
+  color: var(--album-gold);
+  background: #101a2a;
+}
+
+.memorial-archive__portrait img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  image-rendering: pixelated;
+}
+
+.memorial-archive__card-main {
+  display: grid;
+  gap: 2px;
+  min-width: 0;
+  width: 100%;
+}
+
+.memorial-archive__card-main strong {
+  font-size: clamp(0.86rem, 3.7vw, 1.04rem);
+  font-weight: 700;
+  overflow-wrap: anywhere;
+}
+
+.memorial-archive__card-main > span {
+  color: var(--album-dim);
+  font-size: 0.71rem;
+}
+
+.memorial-archive__card-action {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 4px;
+  width: 100%;
+  margin-top: auto;
+  padding-top: 6px;
+  border-top: 1px solid #a7896560;
+  color: var(--album-gold);
+  font-size: 0.73rem;
+}
+
+.memorial-archive__play {
+  color: var(--album-gold);
+  font-size: 0.64rem;
+}
+
+.memorial-archive button:focus-visible {
+  outline: 2px solid #f7ce80;
+  outline-offset: 3px;
+}
+
+@media (min-width: 580px) {
+  .memorial-archive {
+    padding-inline: max(26px, env(safe-area-inset-left))
+      max(26px, env(safe-area-inset-right));
+  }
+
+  .memorial-archive__hero {
+    min-height: 248px;
+  }
+
+  .memorial-archive__seal {
+    inset-inline-end: 1.7%;
+    opacity: 0.79;
+  }
+
+  .memorial-archive__cards {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 12px;
+  }
+
+  .memorial-archive__card {
+    min-height: 160px;
+    padding: 14px 13px 11px;
+  }
+}
+
+@media (min-width: 860px) {
+  .memorial-archive {
+    padding-top: max(23px, env(safe-area-inset-top));
+  }
+
+  .memorial-archive__hero {
+    min-height: 300px;
+  }
+
+  .memorial-archive__seal {
+    inset-inline-end: 7%;
+  }
+}

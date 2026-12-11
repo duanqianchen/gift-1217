@@ -9,8 +9,10 @@ import {
 import { catalog, type FriendConfig, type QuestStep } from '../content';
 import {
   advanceQuest,
+  canCelebrate,
   claimQuest,
   clearTownSave,
+  finishCelebration,
   giftHouseReady,
   newTownSave,
   questProgress,
@@ -45,6 +47,10 @@ import { useTownAudio } from './townAudio';
 import './Town.css';
 
 const CrystalChapter = lazy(() => import('../../crystal-ball/CrystalChapter'));
+const FinalCelebration = lazy(
+  () => import('../../celebration/FinalCelebration'),
+);
+const MemorialArchive = lazy(() => import('../../celebration/MemorialArchive'));
 const videoIdsByItem = Object.fromEntries(
   Object.values(catalog.items).map(({ id, videoId }) => [id, videoId]),
 );
@@ -123,7 +129,13 @@ export default function TownGame() {
 
   if (playing)
     return (
-      <TownPlay initial={playing} audio={audio} home={home} reset={reset} />
+      <TownPlay
+        initial={playing}
+        initialStorageFailed={menuNotice === unavailable}
+        audio={audio}
+        home={home}
+        reset={reset}
+      />
     );
   const notice =
     menuNotice ||
@@ -131,9 +143,11 @@ export default function TownGame() {
       ? invalidSave
       : saved.status === 'unavailable'
         ? unavailable
-        : saved.status === 'ready' && saved.migrated
-          ? '旧版进度已迁移，可以继续。'
-          : '');
+        : saved.status === 'ready' && saved.save.chapter3.memorialMode
+          ? '继续游戏可打开生日纪念册。'
+          : saved.status === 'ready' && saved.migrated
+            ? '旧版进度已迁移，可以继续。'
+            : '');
   return (
     <>
       <div inert={newConfirm}>
@@ -186,18 +200,32 @@ type Panel =
     }
   | { kind: 'prompt'; friend: FriendConfig; step: PromptStep };
 
+type PostTownView = 'crystal' | 'celebration' | 'memorial';
+
+const chapterNames: Record<PostTownView, string> = {
+  crystal: '冬日记忆水晶球',
+  celebration: '生日庆典',
+  memorial: '生日纪念册',
+};
+
 function TownPlay({
   initial,
+  initialStorageFailed,
   audio,
   home,
   reset,
 }: {
   initial: TownSave;
+  initialStorageFailed: boolean;
   audio: ReturnType<typeof useTownAudio>;
   home: (save: TownSave) => void;
   reset: () => void;
 }) {
   const [save, setSave] = useState(initial);
+  const [postTownView, setPostTownView] = useState<PostTownView>(() => {
+    if (initial.chapter3.memorialMode) return 'memorial';
+    return canCelebrate(initial, videoIdsByItem) ? 'celebration' : 'crystal';
+  });
   const liveSave = useRef(initial);
   const position = useRef(initial.location);
   const [sceneId, setSceneId] = useState(initial.location.sceneId);
@@ -213,8 +241,8 @@ function TownPlay({
   const sceneChanging = useRef(false);
   const transitionTimeout = useRef<number | undefined>(undefined);
   const [notice, setNotice] = useState('循着路灯，到任意一家还亮着灯的小店。');
-  const [saveState, setSaveState] = useState<'pending' | 'ok' | 'error'>(
-    'pending',
+  const [saveState, setSaveState] = useState<'ok' | 'error'>(
+    initialStorageFailed ? 'error' : 'ok',
   );
   const [reward, setReward] = useState<{ id: string; key: number } | null>(
     null,
@@ -578,9 +606,33 @@ function TownPlay({
   const exit = () => home(persist());
   const gift = reward && catalog.items[reward.id];
 
+  function updateSave(change: (current: TownSave) => TownSave) {
+    const current = liveSave.current;
+    const next = change(current);
+    if (next !== current) commit(next);
+  }
+
+  function checkCelebration() {
+    const current = liveSave.current;
+    if (
+      !current.chapter3.celebrationCompleted &&
+      canCelebrate(current, videoIdsByItem)
+    ) {
+      setPostTownView('celebration');
+    }
+  }
+
+  function completeFinale() {
+    const current = liveSave.current;
+    const next = finishCelebration(current, videoIdsByItem);
+    if (next !== current) commit(next);
+    if (next.chapter3.memorialMode) setPostTownView('memorial');
+  }
+
   if (save.chapter === 'crystal-ball')
     return (
       <Suspense
+        key={postTownView}
         fallback={
           <main
             className="town-chapter"
@@ -590,28 +642,49 @@ function TownPlay({
             <div className="town-burst" aria-hidden="true">
               ✦
             </div>
-            <h1>门后的记忆</h1>
-            <p role="status">正在打开冬日记忆水晶球…</p>
+            <h1>{chapterNames[postTownView]}</h1>
+            <p role="status">正在打开…</p>
             <button className="town-button" type="button" onClick={exit}>
               返回主菜单
             </button>
           </main>
         }
       >
-        <CrystalChapter
-          save={save}
-          videoIdsByItem={videoIdsByItem}
-          onChange={(change) => {
-            const current = liveSave.current;
-            const next = change(current);
-            if (next !== current) commit(next);
-          }}
-          onExit={exit}
-          onArrival={() =>
-            audio.play('reward', liveSave.current.settings.sound)
-          }
-          storageFailed={saveState === 'error'}
-        />
+        {postTownView === 'celebration' ? (
+          <FinalCelebration
+            reducedMotion={save.settings.reducedMotion}
+            sound={save.settings.sound}
+            storageFailed={saveState === 'error'}
+            onFinish={completeFinale}
+            onExit={exit}
+          />
+        ) : postTownView === 'memorial' ? (
+          <MemorialArchive
+            save={save}
+            videoIdsByItem={videoIdsByItem}
+            storageFailed={saveState === 'error'}
+            onChange={updateSave}
+            onReturnCrystal={() => setPostTownView('crystal')}
+            onExit={exit}
+          />
+        ) : (
+          <CrystalChapter
+            save={save}
+            videoIdsByItem={videoIdsByItem}
+            onChange={updateSave}
+            onExit={exit}
+            onBlessingClose={checkCelebration}
+            onReturnMemorial={
+              save.chapter3.memorialMode
+                ? () => setPostTownView('memorial')
+                : undefined
+            }
+            onArrival={() =>
+              audio.play('reward', liveSave.current.settings.sound)
+            }
+            storageFailed={saveState === 'error'}
+          />
+        )}
       </Suspense>
     );
 

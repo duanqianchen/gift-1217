@@ -1,0 +1,194 @@
+.final-celebration {
+  --final-ink: #f6e9dc;
+  --final-muted: #d1c0cc;
+  --final-gold: #ffda9e;
+  --final-border: #79617c;
+  min-height: 100vh;
+  min-height: 100dvh;
+  overflow-x: hidden;
+  padding: max(18px, env(safe-area-inset-top))
+    max(14px, env(safe-area-inset-right)) max(24px, env(safe-area-inset-bottom))
+    max(14px, env(safe-area-inset-left));
+  background:
+    radial-gradient(ellipse at 70% 3%, #432c4c 0, transparent 63%), #101527;
+  color: var(--final-ink);
+}
+
+.final-celebration__frame {
+  width: min(100%, 1240px);
+  margin-inline: auto;
+}
+
+.final-celebration__masthead {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.8rem;
+  margin-bottom: clamp(14px, 3vw, 26px);
+}
+
+.final-celebration__chapter {
+  margin: 0 0 0.3rem;
+  color: var(--final-gold);
+  font-size: 0.77rem;
+  font-weight: 650;
+  letter-spacing: 0.12em;
+}
+
+.final-celebration__chapter span {
+  margin-inline: 0.25em;
+}
+
+.final-celebration__masthead h1,
+.final-celebration__letter h2 {
+  margin: 0;
+  font-family: var(--serif);
+  line-height: 1.12;
+  color: #fff0d6;
+}
+
+.final-celebration__masthead h1 {
+  font-size: clamp(2.3rem, 8vw, 4.1rem);
+}
+
+.final-celebration__layout {
+  display: grid;
+  min-width: 0;
+  gap: clamp(12px, 2vw, 23px);
+}
+
+.final-celebration__stage {
+  min-width: 0;
+  overflow: hidden;
+  margin: 0;
+  border: 1px solid var(--final-border);
+  border-radius: 17px;
+  background: #1e253f;
+  box-shadow: 0 14px 33px #0b0c1b72;
+}
+
+.final-celebration__stage canvas {
+  display: block;
+  width: 100%;
+  aspect-ratio: 1.15;
+  background: #293c5c;
+}
+
+.final-celebration__stage figcaption {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  align-items: center;
+  min-height: 38px;
+  padding: 5px clamp(10px, 2vw, 16px);
+  border-top: 1px solid var(--final-border);
+  background: #211d32;
+  color: var(--final-muted);
+  font-size: 0.78rem;
+}
+
+.final-celebration__stage output {
+  color: var(--final-gold);
+  font-size: 0.92rem;
+  font-variant-numeric: tabular-nums;
+  font-weight: 700;
+}
+
+.final-celebration__letter {
+  align-self: start;
+  padding: clamp(14px, 2.8vw, 30px);
+  border: 1px solid #9b6e82;
+  border-radius: 17px;
+  background: linear-gradient(145deg, #482c46, #272239 82%);
+  box-shadow: 0 10px 34px #0b0c1b4d;
+}
+
+.final-celebration__letter h2 {
+  font-size: clamp(1.45rem, 5vw, 2.45rem);
+}
+
+.final-celebration__wish {
+  margin: 0.55rem 0 0;
+  max-width: 25em;
+  color: var(--final-ink);
+  font-size: clamp(0.86rem, 3.5vw, 1.05rem);
+  line-height: 1.7;
+  text-wrap: pretty;
+}
+
+.final-celebration__meter {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.55em;
+  margin-block: 0.7rem;
+  color: #a38cab;
+  font-size: 1.1rem;
+  line-height: 1;
+}
+
+.final-celebration__meter [data-lit='true'] {
+  color: var(--final-gold);
+  text-shadow: 0 0 12px #ffab79;
+}
+
+.final-celebration__button {
+  flex-shrink: 0;
+  min-height: 44px;
+  padding: 7px 12px;
+  border: 1px solid #a98eaa;
+  border-radius: 8px;
+  background: #2e223a;
+  color: var(--final-ink);
+  font-size: 0.85rem;
+  font-weight: 640;
+  cursor: pointer;
+}
+
+.final-celebration__button:hover {
+  border-color: var(--final-gold);
+  background: #483149;
+}
+
+.final-celebration__button--accent {
+  min-width: min(100%, 210px);
+  border-color: #f9d69a;
+  background: linear-gradient(140deg, #ffe3af, #edb47e);
+  color: #271a2b;
+}
+
+.final-celebration__button--accent:hover {
+  background: #ffdc9f;
+}
+
+.final-celebration__status {
+  margin: 0.6rem 0 0;
+  color: var(--final-gold);
+  font-size: 0.86rem;
+  line-height: 1.5;
+}
+
+.final-celebration__status + .final-celebration__button {
+  margin-top: 0.62rem;
+}
+
+@media (min-width: 760px) {
+  .final-celebration {
+    padding-inline: max(24px, env(safe-area-inset-left))
+      max(24px, env(safe-area-inset-right));
+    padding-top: max(26px, env(safe-area-inset-top));
+  }
+
+  .final-celebration__layout {
+    grid-template-columns: minmax(0, 1.65fr) minmax(0, 1fr);
+  }
+
+  .final-celebration__stage canvas {
+    aspect-ratio: 1.35;
+  }
+}
+
+@media (orientation: landscape) and (max-height: 600px) and (min-width: 540px) {
+  .final-celebration__layout {
+    grid-template-columns: minmax(0, 1.12fr) minmax(0, 0.88fr);
+  }
+}

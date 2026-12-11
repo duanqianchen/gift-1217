@@ -112,3 +112,83 @@ describe('crystal chapter progression', () => {
     expect(reread(save).chapter3.videos).toEqual({});
   });
 });
+
+describe('birthday finale progress', () => {
+  function fullDelivery() {
+    return Object.keys(routes).reduce(
+      (save, id) => state.deliverCrystalGift(save, routes, id),
+      game(),
+    );
+  }
+
+  function watch(save: TownSave, ids: string[]) {
+    return ids.reduce(
+      (current, id) =>
+        state.recordCrystalVideo(current, routes, id, { watched: true }),
+      save,
+    );
+  }
+
+  it('requires every configured delivery and watched blessing before finishing', () => {
+    const delivered = fullDelivery();
+    const ids = Object.values(routes);
+    const seven = watch(delivered, ids.slice(0, 7));
+    expect(state.canCelebrate(delivered, routes)).toBe(false);
+    expect(state.canCelebrate(seven, routes)).toBe(false);
+    expect(state.finishCelebration(seven, routes)).toBe(seven);
+    const ready = watch(seven, ids.slice(7));
+    expect(state.canCelebrate(ready, routes)).toBe(true);
+    expect(ready.chapter3.memorialMode).toBe(false);
+    const undelivered = {
+      ...ready,
+      items: {
+        ...ready.items,
+        'gift-b': { obtained: true as const, delivered: false },
+      },
+    };
+    expect(state.canCelebrate(undelivered, routes)).toBe(false);
+    expect(state.canCelebrate(ready, { ...routes, 'gift-b': 'video-a' })).toBe(
+      false,
+    );
+    expect(state.canCelebrate(ready, {})).toBe(false);
+  });
+
+  it('commits both flags atomically, idempotently and retains the collection on replay', () => {
+    const ready = watch(fullDelivery(), Object.values(routes));
+    const completed = state.finishCelebration(ready, routes);
+    expect(completed.items).toBe(ready.items);
+    expect(completed.chapter3.videos).toBe(ready.chapter3.videos);
+    expect(state.finishCelebration(completed, routes)).toBe(completed);
+    const rewatched = state.recordCrystalVideo(completed, routes, 'video-b', {
+      seconds: 1.5,
+    });
+    const resumed = reread(rewatched);
+    expect(resumed.chapter3).toMatchObject({
+      celebrationCompleted: true,
+      memorialMode: true,
+      videos: {
+        'video-a': { watched: true, resumeSeconds: 0 },
+        'video-b': { watched: true, resumeSeconds: 1.5 },
+      },
+    });
+  });
+
+  it('repairs old v2 finale flags only when shared prerequisites are valid', () => {
+    const incomplete = fullDelivery();
+    incomplete.chapter3.celebrationCompleted = true;
+    incomplete.chapter3.memorialMode = true;
+    expect(reread(incomplete).chapter3).toMatchObject({
+      celebrationCompleted: false,
+      memorialMode: false,
+    });
+    const watched = watch(fullDelivery(), Object.values(routes));
+    watched.chapter3.memorialMode = true;
+    expect(reread(watched).chapter3.memorialMode).toBe(false);
+    watched.chapter3.celebrationCompleted = true;
+    watched.chapter3.memorialMode = false;
+    expect(reread(watched).chapter3).toMatchObject({
+      celebrationCompleted: true,
+      memorialMode: true,
+    });
+  });
+});

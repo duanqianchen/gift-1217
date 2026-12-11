@@ -57,6 +57,8 @@ jobs:
         include:
           - group: Town
             specs: tests/browser/town.e2e.ts tests/browser/town-route.e2e.ts
+          - group: Birthday finale
+            specs: tests/browser/finale.e2e.ts
           - group: Crystal and diagnostics
             specs: tests/browser/crystal-chapter.e2e.ts tests/browser/quality.e2e.ts
     steps:

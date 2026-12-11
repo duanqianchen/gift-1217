@@ -1,3 +1,4 @@
+import { giftHouseReady } from './progress';
 import type { TownSave, VideoProgress } from './types';
 
 export type CrystalVideoRoutes = Readonly<Record<string, string>>;
@@ -67,6 +68,48 @@ export function recordCrystalVideo(
     chapter3: {
       ...save.chapter3,
       videos: { ...save.chapter3.videos, [videoId]: next },
+    },
+  };
+}
+
+export function canCelebrate(
+  save: TownSave,
+  routes: CrystalVideoRoutes,
+): boolean {
+  if (
+    save.chapter !== 'crystal-ball' ||
+    !save.passwordVerified ||
+    !giftHouseReady(save, Object.keys(routes))
+  )
+    return false;
+
+  const entries = Object.entries(routes);
+  const videoIds = new Set(entries.map(([, videoId]) => videoId));
+  return (
+    videoIds.size === entries.length &&
+    entries.every(([itemId, videoId]) => {
+      const video = save.chapter3.videos[videoId];
+      return save.items[itemId].delivered && video?.unlocked && video.watched;
+    })
+  );
+}
+
+export function finishCelebration(
+  save: TownSave,
+  routes: CrystalVideoRoutes,
+): TownSave {
+  if (
+    (save.chapter3.celebrationCompleted && save.chapter3.memorialMode) ||
+    !canCelebrate(save, routes)
+  )
+    return save;
+
+  return {
+    ...save,
+    chapter3: {
+      ...save.chapter3,
+      celebrationCompleted: true,
+      memorialMode: true,
     },
   };
 }
